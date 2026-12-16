@@ -42,7 +42,7 @@ jobs:
 
       - name: Generate SEO Sitemap & Robots for Live URL
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_URL: https://drkemalsonmez.com/
         run: node scripts/generate-seo-files.mjs --out=dist
 
       - name: Upload artifact

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ais-pre-3loel2lqyddxpmrchmbywj-556951029607.europe-west2.run.app/sitemap.xml
+Sitemap: https://drkemalsonmez.com/sitemap.xml

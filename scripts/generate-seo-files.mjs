@@ -6,9 +6,7 @@ const outArg = process.argv.find((a) => a.startsWith('--out='));
 const outDirName = outArg ? outArg.replace('--out=', '') : 'public';
 const outDir = path.resolve(rootDir, outDirName);
 
-const rawSiteUrl =
-  process.env.SITE_URL ||
-  'https://ais-pre-3loel2lqyddxpmrchmbywj-556951029607.europe-west2.run.app';
+const rawSiteUrl = process.env.SITE_URL || 'https://drkemalsonmez.com/';
 const baseUrl = rawSiteUrl.endsWith('/') ? rawSiteUrl : `${rawSiteUrl}/`;
 
 const dataFiles = [

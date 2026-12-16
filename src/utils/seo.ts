@@ -536,7 +536,7 @@ export function applyDocumentSeo(activeTab: ActiveTab, activeTest?: LabTestInfo 
   const keywords = testSeo ? testSeo.keywords : tabSeo.keywords;
   const faqs = testSeo ? testSeo.faqs : tabSeo.faqs;
 
-  const baseOrigin = window.location.origin + window.location.pathname;
+  const baseOrigin = 'https://drkemalsonmez.com/';
   const relativeQuery = buildTabUrl(activeTab, isSpecificTest && activeTest ? activeTest.id : undefined);
   const canonicalUrl = relativeQuery === './' ? baseOrigin : `${baseOrigin}${relativeQuery}`;
 
