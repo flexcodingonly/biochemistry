@@ -1,0 +1,6 @@
+{
+  "name": "SonmezBiyokimya",
+  "description": "Klinik Biyokimya Uzmanı Dr. Behçet Kemal Sönmez tarafından hazırlanan, halkı doğru tıbbi bilgilerle aydınlatan klinik biyokimya ve laboratuvar rehberi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
