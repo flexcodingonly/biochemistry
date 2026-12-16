@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { ActiveTab } from '../types';
 import { LAB_REFERENCE_CATALOG } from '../data/labReferenceData';
+import { buildTabUrl } from '../utils/seo';
 import {
+  Atom,
   Brain,
   Clock,
   Cpu,
@@ -35,10 +37,17 @@ export const Navbar: React.FC<Props> = ({ activeTab, onTabChange, onOpenSearch }
     isDoctor?: boolean;
   }> = [
     {
-      id: 'ne-yapar',
+      id: 'ana-sayfa',
       label: 'Ana Sayfa',
       shortLabel: 'Ana Sayfa',
       icon: <Home className="w-3.5 h-3.5" />,
+    },
+    {
+      id: 'hakkimizda',
+      label: 'Dr. Behçet Kemal Sönmez',
+      shortLabel: 'Dr. Kemal Sönmez',
+      icon: <Stethoscope className="w-3.5 h-3.5" />,
+      isDoctor: true,
     },
     {
       id: 'tahlil-rehberi',
@@ -84,11 +93,10 @@ export const Navbar: React.FC<Props> = ({ activeTab, onTabChange, onOpenSearch }
       icon: <Cpu className="w-3.5 h-3.5" />,
     },
     {
-      id: 'hakkimizda',
-      label: 'Dr. Behçet Kemal Sönmez',
-      shortLabel: 'Dr. Behçet Kemal Sönmez',
-      icon: <Stethoscope className="w-3.5 h-3.5" />,
-      isDoctor: true,
+      id: 'ne-yapar',
+      label: 'Klinik Biyokimya Nedir?',
+      shortLabel: 'Biyokimya Nedir?',
+      icon: <Atom className="w-3.5 h-3.5" />,
     },
   ];
 
@@ -105,17 +113,17 @@ export const Navbar: React.FC<Props> = ({ activeTab, onTabChange, onOpenSearch }
         <div className="flex items-center justify-between h-14 sm:h-16 gap-4">
           {/* Logo & Brand */}
           <button
-            onClick={() => handleSelectTab('ne-yapar')}
+            onClick={() => handleSelectTab('ana-sayfa')}
             className="flex items-center gap-3 text-left group shrink-0"
             id="navbar-brand"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-600 to-teal-500 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-[#0b182e] via-[#0e7490] to-cyan-500 flex items-center justify-center text-white shadow-md shadow-cyan-950/15 group-hover:scale-105 transition-transform ring-1 ring-cyan-400/30">
               <FlaskConical className="w-5 h-5" />
             </div>
 
             <div>
               <div className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight font-heading whitespace-nowrap">
-                Sonmez<span className="text-cyan-600">Biyokimya</span>
+                Sonmez<span className="text-sky-700">Biyokimya</span>
               </div>
               <p className="text-[11px] text-slate-500 font-medium whitespace-nowrap hidden sm:block">
                 Uzm. Dr. Behçet Kemal Sönmez · Klinik Biyokimya Rehberi
@@ -127,10 +135,10 @@ export const Navbar: React.FC<Props> = ({ activeTab, onTabChange, onOpenSearch }
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onOpenSearch}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-all border border-slate-200 whitespace-nowrap"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/90 hover:bg-sky-50 hover:border-sky-300 text-slate-700 text-xs font-semibold transition-all border border-slate-200 whitespace-nowrap"
               title="Hızlı Tahlil Ara (Ctrl+K)"
             >
-              <Search className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
+              <Search className="w-3.5 h-3.5 text-sky-700 shrink-0" />
               <span className="hidden sm:inline">Tahlil Ara ({LAB_REFERENCE_CATALOG.length} Test)</span>
               <span className="sm:hidden">Ara</span>
               <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] bg-white rounded border border-slate-300 text-slate-500 font-mono">
@@ -149,35 +157,40 @@ export const Navbar: React.FC<Props> = ({ activeTab, onTabChange, onOpenSearch }
         </div>
       </div>
 
-      {/* Horizontal Tab Strip (Visible on Desktop, and horizontally scrollable quick bar on tablet/mobile) */}
-      <div className="border-t border-slate-100 bg-slate-50/80">
+      {/* Horizontal Tab Strip */}
+      <div className="border-t border-slate-200/70 bg-slate-50/90">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-1.5 py-1.5 overflow-x-auto scrollbar-none">
+          <nav aria-label="Ana Sekmeler" className="flex items-center gap-1.5 py-2 overflow-x-auto scrollbar-none">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => handleSelectTab(item.id)}
+                  href={buildTabUrl(item.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectTab(item.id);
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 ${
                     isActive
                       ? item.isDoctor
-                        ? 'bg-slate-900 text-white shadow-xs'
+                        ? 'bg-gradient-to-r from-[#060c1a] to-[#0b2b3c] text-white shadow-sm ring-1 ring-cyan-400/25'
                         : item.isStar
-                        ? 'bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-xs'
-                        : 'bg-cyan-50 text-cyan-800 border border-cyan-200 font-bold'
+                        ? 'bg-gradient-to-r from-sky-700 to-cyan-600 text-white shadow-sm'
+                        : 'bg-sky-50 text-sky-900 border border-sky-200 font-bold'
                       : item.isStar
-                      ? 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
+                      ? 'bg-amber-50/90 text-amber-900 border border-amber-200 hover:bg-amber-100/80'
                       : item.isDoctor
-                      ? 'bg-slate-200/80 text-slate-800 hover:bg-slate-300'
+                      ? 'bg-slate-200/80 text-slate-900 hover:bg-slate-300/80'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  <span className={isActive && !item.isDoctor && !item.isStar ? 'text-cyan-600' : ''}>
+                  <span className={isActive && !item.isDoctor && !item.isStar ? 'text-sky-700' : ''}>
                     {item.icon}
                   </span>
                   <span>{item.shortLabel}</span>
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -190,9 +203,14 @@ export const Navbar: React.FC<Props> = ({ activeTab, onTabChange, onOpenSearch }
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                onClick={() => handleSelectTab(item.id)}
+                href={buildTabUrl(item.id)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleSelectTab(item.id);
+                }}
+                aria-current={isActive ? 'page' : undefined}
                 className={`w-full p-3 rounded-xl text-left text-xs font-semibold flex items-center justify-between transition-all ${
                   isActive
                     ? 'bg-cyan-50 text-cyan-800 border border-cyan-200 font-bold'
@@ -208,7 +226,7 @@ export const Navbar: React.FC<Props> = ({ activeTab, onTabChange, onOpenSearch }
                 {item.isStar && (
                   <span className="text-[11px] text-amber-700 font-bold">Öne Çıkan</span>
                 )}
-              </button>
+              </a>
             );
           })}
         </div>

@@ -163,18 +163,18 @@ export const BiochemLabAtmosphere: React.FC = () => {
   const [showShelf, setShowShelf] = useState(false);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-cyan-950 border border-cyan-900/40 text-white px-4 py-3 shadow-lg">
+    <div className="relative overflow-hidden rounded-2xl chem-hero border border-cyan-500/20 text-white px-4 py-3 shadow-lg">
       {/* Compact Single-Row Lab Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 flex items-center justify-center shrink-0">
-            <FlaskConical className="w-4 h-4 text-cyan-400" />
+          <div className="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center shrink-0">
+            <FlaskConical className="w-4 h-4 text-cyan-300" />
           </div>
           <div>
             <div className="text-xs sm:text-sm font-bold tracking-tight font-heading text-white">
               Klinik Biyokimya Laboratuvar Ortamı
             </div>
-            <p className="text-[11px] text-slate-400 font-mono">
+            <p className="text-[11px] text-slate-300/85 font-mono">
               IFCC & NIST Kalibrasyonu · Westgard Kalite Kontrolü
             </p>
           </div>

@@ -3,9 +3,11 @@ import { MolecularViewer3D } from '../MolecularViewer3D';
 import { LabWorkflowVisualizer } from '../LabWorkflowVisualizer';
 import { LAB_REFERENCE_CATALOG } from '../../data/labReferenceData';
 import { ActiveTab } from '../../types';
+import { buildTabUrl, getTestSearchKeywords } from '../../utils/seo';
 import {
   Activity,
   ArrowRight,
+  Atom,
   Award,
   Brain,
   CheckCircle,
@@ -21,6 +23,7 @@ import {
   Sparkles,
   Stethoscope,
   Target,
+  TestTube2,
 } from 'lucide-react';
 
 interface Props {
@@ -35,7 +38,7 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
     const q = heroSearch.toLowerCase().trim();
     if (!q) {
       return LAB_REFERENCE_CATALOG.filter((t) =>
-        ['alt', 'tsh', 'ferritin', 'hba1c', 'kreatinin', 'troponin', 'd-vitamini', 'crp'].includes(
+        ['alt', 'ldl', 'tsh', 'ferritin', 'hba1c', 'kreatinin', 'troponin', 'd-vitamini', 'crp'].includes(
           t.id
         )
       );
@@ -44,7 +47,8 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
       (t) =>
         t.name.toLowerCase().includes(q) ||
         t.shortName.toLowerCase().includes(q) ||
-        t.analyteType.toLowerCase().includes(q)
+        t.analyteType.toLowerCase().includes(q) ||
+        getTestSearchKeywords(t).some((kw) => kw.toLowerCase().includes(q))
     ).slice(0, 8);
   }, [heroSearch]);
 
@@ -53,22 +57,23 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
       {/* FRONT-STAGE HERO + DR. BEHÇET KEMAL SÖNMEZ ABOUT SECTION */}
       <section className="grid lg:grid-cols-12 gap-6 items-stretch">
         {/* Left 7 Cols: Clinical Hero & Live 86-Test Search */}
-        <div className="lg:col-span-7 relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-950 text-white p-7 sm:p-10 shadow-2xl border border-slate-800 flex flex-col justify-between gap-6">
+        <div className="lg:col-span-7 relative overflow-hidden rounded-3xl chem-hero text-white p-7 sm:p-10 shadow-2xl border border-cyan-500/20 flex flex-col justify-between gap-6">
           <div className="relative z-10 space-y-4">
             <div className="inline-flex items-center gap-2 text-cyan-300 text-xs font-semibold">
-              <FlaskConical className="w-4 h-4 text-cyan-400" />
+              <Atom className="w-4 h-4 text-cyan-400" />
               <span>Klinik Biyokimya ve Laboratuvar Tıbbı · {LAB_REFERENCE_CATALOG.length} Parametre</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight leading-tight text-balance">
-              Modern Tıbbın Görünmeyen Beyni:{' '}
-              <span className="text-cyan-400">Klinik Biyokimya</span>
+              Hastalıkların Sessiz Habercisi:{' '}
+              <span className="text-cyan-300">Klinik Biyokimya</span>
             </h1>
 
-            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl">
+            <p className="text-slate-200 text-sm sm:text-[15px] leading-relaxed max-w-2xl">
               Hekimlerin verdiği tanı ve tedavi kararlarının{' '}
-              <strong className="text-white">%70’inden fazlası</strong> laboratuvar verilerine dayanır.{' '}
-              <strong>SonmezBiyokimya</strong>, tahlil kağıtlarındaki rakamları bilimsel doğrulukla ve sade bir dille anlamanız için hazırlanmış kapsamlı bir halk sağlığı rehberidir.
+              <strong className="text-white">%70’inden fazlası</strong> laboratuvar sonuçlarına
+              dayanır. <strong>SonmezBiyokimya</strong>, tahlil kağıtlarındaki rakamları bilimsel
+              doğruluktan ödün vermeden sade bir dille anlamanız için hazırlanmıştır.
             </p>
 
             {/* Instant Hero Test Search Bar */}
@@ -90,16 +95,18 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
                   {heroSearch ? 'Eşleşenler:' : 'Popüler:'}
                 </span>
                 {quickMatches.map((test) => (
-                  <button
+                  <a
                     key={test.id}
-                    onClick={() => {
+                    href={buildTabUrl('tahlil-rehberi', test.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
                       if (onOpenTest) onOpenTest(test.id);
                       else if (onNavigate) onNavigate('tahlil-rehberi');
                     }}
                     className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cyan-500 hover:text-slate-950 text-slate-200 text-[11px] font-semibold transition-colors whitespace-nowrap"
                   >
                     {test.shortName}
-                  </button>
+                  </a>
                 ))}
                 {heroSearch && quickMatches.length === 0 && (
                   <span className="text-[11px] text-amber-300">
@@ -113,30 +120,42 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
           {/* Primary CTAs */}
           {onNavigate && (
             <div className="relative z-10 pt-2 flex flex-wrap items-center gap-3 border-t border-white/10">
-              <button
-                onClick={() => onNavigate('tahlil-rehberi')}
+              <a
+                href={buildTabUrl('tahlil-rehberi')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('tahlil-rehberi');
+                }}
                 className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition-all whitespace-nowrap"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Tahlil Rehberini Aç ({LAB_REFERENCE_CATALOG.length} Test)</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
 
-              <button
-                onClick={() => onNavigate('hazirlik-rehberi')}
+              <a
+                href={buildTabUrl('hazirlik-rehberi')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('hazirlik-rehberi');
+                }}
                 className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all whitespace-nowrap"
               >
                 <Clock className="w-4 h-4 text-cyan-400" />
                 <span>Nasıl Hazırlanırım?</span>
-              </button>
+              </a>
 
-              <button
-                onClick={() => onNavigate('organ-tahlilleri')}
+              <a
+                href={buildTabUrl('organ-tahlilleri')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('organ-tahlilleri');
+                }}
                 className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all whitespace-nowrap"
               >
                 <Eye className="w-4 h-4 text-cyan-400" />
                 <span>Organ Haritası</span>
-              </button>
+              </a>
             </div>
           )}
 
@@ -168,13 +187,19 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
 
             <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
               <p>
-                Yıllardır klinik biyokimya laboratuvarlarının yönetiminde günde binlerce kan ve idrar numunesinin analizine liderlik eden bir hekim olarak, hastaların tahlil kağıtlarındaki rakamları görünce yaşadığı gereksiz korku ve internetteki bilgi kirliliğini gidermek amacıyla{' '}
-                <strong className="text-slate-900">SonmezBiyokimya</strong>’yı hayata geçirdim.
+                Her gün binlerce kan ve idrar örneğinin analizini yöneten bir hekim olarak,
+                hastaların tahlil kağıtlarındaki sayıları görünce yaşadığı gereksiz korkuyu
+                azaltmak amacıyla <strong className="text-slate-900">SonmezBiyokimya</strong>’yı
+                hazırladım.
               </p>
 
-              <blockquote className="p-3.5 rounded-2xl bg-cyan-50/70 border border-cyan-100 text-xs text-slate-700 italic leading-relaxed">
-                "Tahlil kağıdındaki tek bir rakam hastalık değildir. Amacımız; IFCC ve güncel tıbbi kılavuzlar ışığında bu değerli bilimi tüm anlaşılırlığıyla halkımıza sunmaktır."
-              </blockquote>
+              <div className="p-3.5 rounded-2xl bg-sky-50/70 border border-sky-200/70 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5">
+                <TestTube2 className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
+                <span>
+                  IFCC ve güncel tıbbi kılavuzlar ışığında kan ve idrar tahlillerini sade ve
+                  anlaşılır bir dille açıklıyoruz.
+                </span>
+              </div>
             </div>
 
             {/* Key Principles Strip */}
@@ -200,13 +225,17 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
             </a>
 
             {onNavigate && (
-              <button
-                onClick={() => onNavigate('hakkimizda')}
+              <a
+                href={buildTabUrl('hakkimizda')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('hakkimizda');
+                }}
                 className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap"
               >
                 <span>Detaylı Özgeçmiş & Soru Sor</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              </a>
             )}
           </div>
         </div>
@@ -285,9 +314,13 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
                 accent: 'hover:border-slate-400',
               },
             ].map((card) => (
-              <button
+              <a
                 key={card.tab}
-                onClick={() => onNavigate(card.tab)}
+                href={buildTabUrl(card.tab)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(card.tab);
+                }}
                 className={`lab-card rounded-2xl p-4 text-left transition-all flex flex-col justify-between gap-3 group ${card.accent}`}
               >
                 <div className="space-y-2">
@@ -303,7 +336,7 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
                   <span>İncele</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </span>
-              </button>
+              </a>
             ))}
           </div>
         </section>

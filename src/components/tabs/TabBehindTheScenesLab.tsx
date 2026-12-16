@@ -96,29 +96,32 @@ export const TabBehindTheScenesLab: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Hero Header */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800 relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 text-xs font-semibold">
-            <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Yüksek Teknoloji & Kalite Güvencesi</span>
+      <section className="chem-hero text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-cyan-500/20 relative overflow-hidden">
+        <div className="relative z-10 max-w-3xl space-y-3.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 text-xs font-semibold">
+            <FlaskConical className="w-3.5 h-3.5 text-cyan-300" />
+            <span>Laboratuvar Kalite Güvencesi</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Laboratuvarın Perde Arkası: <span className="text-cyan-400">Sonuç Nasıl Doğrulanır?</span>
+            Laboratuvarın Perde Arkası: <span className="text-cyan-300">Sonuç Nasıl Doğrulanır?</span>
           </h1>
 
-          <p className="text-slate-300 text-xs sm:text-sm sm:leading-relaxed">
-            Hastanın eline geçen tahlil kağıdındaki tek bir rakam, cerrahi kararını veya kemoterapiyi belirler. Bu nedenle klinik biyokimya laboratuvarları, NASA ve havacılık endüstrisine benzer <strong>sıfır hata kalite yönetim sistemleriyle</strong> denetlenir.
+          <p className="text-slate-200 text-xs sm:text-sm sm:leading-relaxed">
+            Elinize ulaşan tek bir tahlil kağıdı bile hekiminizin ameliyat ya da ilaç kararını
+            doğrudan etkiler. Bu nedenle klinik biyokimya laboratuvarlarında her sabah hasta
+            örnekleri çalışılmadan önce cihazlar bilinen referans kontrol serumlarıyla adım adım
+            denetlenir.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-slate-300">
+          <div className="pt-1 flex flex-wrap items-center gap-4 text-xs text-slate-300">
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-cyan-400" />
-              <span>ISO 15189 Tıbbi Laboratuvar Akreditasyonu</span>
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <span>ISO 15189 Kalite Standartları</span>
             </span>
             <span className="flex items-center gap-1.5">
               <Award className="w-4 h-4 text-cyan-400" />
-              <span>IFCC & CDC Kalite Göstergeleri</span>
+              <span>IFCC &amp; CDC Kalite Göstergeleri</span>
             </span>
           </div>
         </div>

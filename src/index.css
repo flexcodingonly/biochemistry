@@ -3,13 +3,14 @@
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #f8fafc;
+    background-color: #f3f7fc;
     color: #0f172a;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.008em;
+    -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Sora', sans-serif;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
   }
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', monospace;
@@ -25,34 +26,48 @@
   font-family: 'Sora', sans-serif;
 }
 
-/* High-tech sterile clinical laboratory grid */
+/* Premium chemistry hexagonal molecular lattice + subtle analytical grid */
 .bg-lab-grid {
-  background-size: 40px 40px, 40px 40px, 200px 200px, 200px 200px;
-  background-image: 
-    linear-gradient(to right, rgba(6, 182, 212, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(6, 182, 212, 0.045) 1px, transparent 1px),
-    linear-gradient(to right, rgba(14, 165, 233, 0.08) 1.5px, transparent 1.5px),
-    linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1.5px, transparent 1.5px);
-  background-position: -1px -1px;
+  background-color: #f3f7fc;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='104' viewBox='0 0 60 104'%3E%3Cpath d='M30 0 L60 17.32 L60 51.96 L30 69.28 L0 51.96 L0 17.32 Z M30 69.28 L60 86.6 L60 104 M0 86.6 L30 69.28 M0 86.6 L0 104' fill='none' stroke='%230284c7' stroke-opacity='0.055' stroke-width='1'/%3E%3Ccircle cx='30' cy='0' r='1.6' fill='%2306b6d4' fill-opacity='0.14'/%3E%3Ccircle cx='60' cy='17.32' r='1.6' fill='%2306b6d4' fill-opacity='0.14'/%3E%3Ccircle cx='30' cy='69.28' r='1.6' fill='%2310b981' fill-opacity='0.14'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.06), transparent 42%);
+  background-size: 60px 104px, 100% 100%, 100% 100%;
 }
 
 /* Cleanroom dot matrix overlay */
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(6, 182, 212, 0.16) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(14, 165, 233, 0.16) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
 }
 
-/* High-tech lab card glassmorphism with subtle cyan reflection */
+/* Premium Obsidian-Sapphire Chemistry Hero Surface */
+.chem-hero {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.18), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.12), transparent 40%),
+    linear-gradient(135deg, #060c1a 0%, #0b182e 52%, #0b2b3c 100%);
+}
+
+/* Premium clinical glass card with top specular edge */
 .lab-card {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.85);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.03), 0 0 1px 1px rgba(6, 182, 212, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px -1px rgba(15, 23, 42, 0.04),
+    0 12px 32px -12px rgba(11, 24, 46, 0.09);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
 }
 
 .lab-card:hover {
-  border-color: rgba(6, 182, 212, 0.4);
-  box-shadow: 0 8px 30px -4px rgba(6, 182, 212, 0.12), 0 0 1px 1px rgba(6, 182, 212, 0.2);
+  border-color: rgba(14, 165, 233, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 12px -2px rgba(14, 165, 233, 0.08),
+    0 18px 40px -14px rgba(14, 116, 144, 0.18);
 }
 
 /* Lab scanline ambient effect */
@@ -83,7 +98,6 @@
   animation: floatReverse 7s ease-in-out infinite;
 }
 
-/* Micro pipette drop ripple animation */
 @keyframes dropletFall {
   0% { transform: translateY(-10px) scale(0.8); opacity: 0; }
   40% { transform: translateY(0px) scale(1); opacity: 1; }
@@ -92,6 +106,16 @@
 
 .animate-droplet {
   animation: dropletFall 2.5s ease-in-out infinite;
+}
+
+/* Accessible focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
 }
 
 /* Custom scrollbars */
@@ -107,5 +131,5 @@
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+  background: #0284c7;
 }

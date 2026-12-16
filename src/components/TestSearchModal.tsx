@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { LAB_TESTS } from '../data/biochemistryData';
 import { LabTestInfo } from '../types';
+import { getTestSearchKeywords } from '../utils/seo';
 import { Search, X, ArrowRight, AlertCircle, BookOpen } from 'lucide-react';
 
 interface Props {
@@ -34,7 +35,8 @@ export const TestSearchModal: React.FC<Props> = ({ isOpen, onClose, onOpenInGuid
       t.shortName.toLowerCase().includes(query) ||
       t.id.toLowerCase().includes(query) ||
       t.analyteType.toLowerCase().includes(query) ||
-      t.description.toLowerCase().includes(query)
+      t.description.toLowerCase().includes(query) ||
+      getTestSearchKeywords(t).some((kw) => kw.toLowerCase().includes(query))
   );
 
   const handleOpenGuide = (testId: string) => {

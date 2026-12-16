@@ -1,8 +1,10 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { LAB_REFERENCE_CATALOG, ANALYTE_CATEGORIES } from '../../data/labReferenceData';
+import { buildTabUrl, getTestSearchKeywords } from '../../utils/seo';
 import {
   AlertCircle,
   ArrowDownAZ,
+  Atom,
   BookOpen,
   ChevronRight,
   Clock,
@@ -18,17 +20,28 @@ import {
 
 interface Props {
   initialTestId?: string;
+  initialSearchQuery?: string;
   onSelectTestExternal?: (testId: string) => void;
 }
 
-export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExternal }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+export const TabTestGuide: React.FC<Props> = ({
+  initialTestId,
+  initialSearchQuery,
+  onSelectTestExternal,
+}) => {
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery || '');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [fastingFilter, setFastingFilter] = useState<'all' | 'fasting' | 'non-fasting'>('all');
   const [sortAZ, setSortAZ] = useState(false);
   const [internalTestId, setInternalTestId] = useState<string>(initialTestId || 'alt');
   const [copiedNotification, setCopiedNotification] = useState(false);
   const detailCardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (initialSearchQuery !== undefined && initialSearchQuery !== '') {
+      setSearchQuery(initialSearchQuery);
+    }
+  }, [initialSearchQuery]);
 
   const selectedTestId = initialTestId || internalTestId;
 
@@ -68,7 +81,8 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
         test.shortName.toLowerCase().includes(query) ||
         test.id.toLowerCase().includes(query) ||
         test.analyteType.toLowerCase().includes(query) ||
-        test.description.toLowerCase().includes(query);
+        test.description.toLowerCase().includes(query) ||
+        getTestSearchKeywords(test).some((kw) => kw.toLowerCase().includes(query));
 
       return matchesCategory && matchesFasting && matchesQuery;
     });
@@ -126,21 +140,21 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-800 relative overflow-hidden">
+      <section className="chem-hero text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-cyan-500/20 relative overflow-hidden">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-3xl space-y-2.5">
             <div className="inline-flex items-center gap-2 text-cyan-300 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Klinik Biyokimya Ansiklopedisi · {LAB_REFERENCE_CATALOG.length} Parametre</span>
+              <Atom className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Klinik Biyokimya Rehberi · {LAB_REFERENCE_CATALOG.length} Parametre</span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-balance">
-              Tahlil Rehberi: <span className="text-cyan-400">Tek Standart Kart Formatı</span>
+              Tahlil Rehberi: <span className="text-cyan-300">Sade ve Güvenilir Test Kartları</span>
             </h1>
 
-            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              Aradığınız tahlili yazın veya 11 klinik panelden seçin. Her test için{' '}
-              <strong>nedir, neden istenir, hangi tüpte çalışılır, açlık durumu, yüksekliği/düşüklüğü, interferanslar ve referans farkları</strong> gibi 10 kritik sorunun bilimsel yanıtına ulaşın.
+            <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
+              Aradığınız tahlili yazın veya listeden seçin. Her test için{' '}
+              <strong>ne işe yaradığı, neden istendiği, açlık gerekip gerekmediği, yükselme/düşme nedenleri ve sonucu etkileyen etkenler</strong> gibi merak edilen 10 başlığın açık yanıtına ulaşın.
             </p>
           </div>
 
@@ -159,7 +173,7 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
               <span className="text-[11px] text-slate-300">Klinik Panel</span>
             </div>
             <div className="px-4 py-3 rounded-2xl bg-white/10 border border-white/10">
-              <span className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-teal-300 block">
+              <span className="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-emerald-300 block">
                 10
               </span>
               <span className="text-[11px] text-slate-300">Standart Başlık</span>
@@ -169,7 +183,7 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
 
         <div className="pt-4 mt-4 border-t border-white/10 flex flex-wrap items-center gap-5 text-xs text-slate-300 relative z-10">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-cyan-400" />
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Tek Referans Dayatmayan Bilimsel Yaklaşım</span>
           </div>
           <div className="flex items-center gap-2">
@@ -247,6 +261,7 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
           <span className="text-slate-400 text-[11px] font-bold mr-1">Hızlı Erişim:</span>
           {[
             { label: 'ALT', id: 'alt' },
+            { label: 'LDL', id: 'ldl' },
             { label: 'Ferritin', id: 'ferritin' },
             { label: 'TSH', id: 'tsh' },
             { label: 'HbA1c', id: 'hba1c' },
@@ -259,9 +274,11 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
             { label: 'Prolaktin', id: 'prolaktin' },
             { label: 'PSA', id: 'psa' },
           ].map((chip) => (
-            <button
+            <a
               key={chip.id}
-              onClick={() => {
+              href={buildTabUrl('tahlil-rehberi', chip.id)}
+              onClick={(e) => {
+                e.preventDefault();
                 setSelectedCategory('all');
                 setSearchQuery('');
                 handleSelectTest(chip.id);
@@ -273,7 +290,7 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
               }`}
             >
               {chip.label}
-            </button>
+            </a>
           ))}
         </div>
 
@@ -321,9 +338,13 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
             {filteredTests.map((test) => {
               const isSelected = test.id === currentTest.id;
               return (
-                <button
+                <a
                   key={test.id}
-                  onClick={() => handleSelectTest(test.id)}
+                  href={buildTabUrl('tahlil-rehberi', test.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectTest(test.id);
+                  }}
                   className={`w-full p-3 rounded-2xl text-left transition-all border flex items-center justify-between gap-2 ${
                     isSelected
                       ? 'bg-cyan-50/90 border-cyan-400 shadow-xs'
@@ -348,7 +369,7 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
                       isSelected ? 'text-cyan-600 translate-x-0.5' : 'text-slate-300'
                     }`}
                   />
-                </button>
+                </a>
               );
             })}
 
@@ -463,13 +484,13 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
 
             {/* Standardized 10 Essential Questions Format */}
             <div className="space-y-4 text-xs sm:text-sm">
-              {/* 1. Bu Test Nedir? */}
+              {/* 1. Bu Test Nedir ve Ne İşe Yarar? */}
               <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5">
                 <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                   <span className="w-6 h-6 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-bold font-mono">
                     1
                   </span>
-                  <span>Bu Test Nedir?</span>
+                  <span>{currentTest.shortName} Nedir ve Ne İşe Yarar?</span>
                 </h4>
                 <p className="text-slate-600 leading-relaxed pl-8 text-xs sm:text-sm">
                   {currentTest.description} {currentTest.clinicalSignificance}
@@ -482,7 +503,7 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
                   <span className="w-6 h-6 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-bold font-mono">
                     2
                   </span>
-                  <span>Neden İstenir?</span>
+                  <span>{currentTest.shortName} Testi Neden İstenir?</span>
                 </h4>
                 <p className="text-slate-600 leading-relaxed pl-8 text-xs sm:text-sm">
                   {extendedDetails.whyRequested}
@@ -527,7 +548,7 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
                     <span className="w-5 h-5 rounded-md bg-rose-200 text-rose-900 flex items-center justify-center text-xs font-bold font-mono">
                       5
                     </span>
-                    <span>Yüksekliği Neyle İlişkili Olabilir?</span>
+                    <span>{currentTest.shortName} Yüksekliği Neyle İlişkili Olabilir?</span>
                   </h4>
                   <p className="text-rose-900 leading-relaxed text-xs pl-7">
                     {currentTest.highMeaning}
@@ -539,7 +560,7 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
                     <span className="w-5 h-5 rounded-md bg-blue-200 text-blue-900 flex items-center justify-center text-xs font-bold font-mono">
                       6
                     </span>
-                    <span>Düşüklüğü Neyle İlişkili Olabilir?</span>
+                    <span>{currentTest.shortName} Düşüklüğü Neyle İlişkili Olabilir?</span>
                   </h4>
                   <p className="text-blue-900 leading-relaxed text-xs pl-7">
                     {currentTest.lowMeaning}
@@ -597,14 +618,18 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
                     const relTest = LAB_REFERENCE_CATALOG.find((t) => t.id === relId);
                     if (!relTest) return null;
                     return (
-                      <button
+                      <a
                         key={relId}
-                        onClick={() => handleSelectTest(relId)}
+                        href={buildTabUrl('tahlil-rehberi', relId)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleSelectTest(relId);
+                        }}
                         className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-cyan-50 hover:text-cyan-800 border border-slate-200 text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap"
                       >
                         <FlaskConical className="w-3.5 h-3.5 text-cyan-600" />
                         <span>{relTest.shortName}</span>
-                      </button>
+                      </a>
                     );
                   })}
                 </div>
@@ -626,6 +651,14 @@ export const TabTestGuide: React.FC<Props> = ({ initialTestId, onSelectTestExter
                     </span>
                   ))}
                 </div>
+              </div>
+
+              {/* Semantic Related Terms & Patient Search Phrases */}
+              <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+                <span className="font-semibold text-slate-700 mr-1.5">
+                  İlgili Arama Başlıkları:
+                </span>
+                {getTestSearchKeywords(currentTest).slice(0, 12).join(' · ')}
               </div>
             </div>
           </div>

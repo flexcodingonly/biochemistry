@@ -381,19 +381,21 @@ export const TabOrganBasedTests: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Hero Header */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800 relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 text-xs font-semibold">
-            <Microscope className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Görsel & İnteraktif Anatomi Modeli</span>
+      <section className="chem-hero text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-cyan-500/20 relative overflow-hidden">
+        <div className="relative z-10 max-w-3xl space-y-3.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 text-xs font-semibold">
+            <Microscope className="w-3.5 h-3.5 text-cyan-300" />
+            <span>İnteraktif Vücut &amp; Organ Haritası</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Organlara Göre Tahliller: <span className="text-cyan-400">İnteraktif Vücut Haritası</span>
+            Organlara Göre Tahliller: <span className="text-cyan-300">Hangi Test Nereye Bakar?</span>
           </h1>
 
-          <p className="text-slate-300 text-xs sm:text-sm sm:leading-relaxed">
-            Hangi tahlil hangi organın çalışmasını kontrol eder? Model üzerindeki organlara dokunarak o organın biyokimyasal işlevini ve ilişkili tahlil panelini keşfedin.
+          <p className="text-slate-200 text-xs sm:text-sm sm:leading-relaxed">
+            Kan kağıdındaki kısaltmaların vücudunuzda hangi organı yansıttığını görmek için
+            modeldeki organlara dokunabilirsiniz. Karaciğer, böbrek, tiroid, kalp ve kemik
+            testlerini bir bakışta inceleyin.
           </p>
         </div>
       </section>

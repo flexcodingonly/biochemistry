@@ -189,19 +189,21 @@ export const TabPanelLogic: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Hero Header */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800 relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-semibold">
-            <Brain className="w-3.5 h-3.5 text-blue-400" />
-            <span>Klinik Düşünce Mantığı</span>
+      <section className="chem-hero text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-cyan-500/20 relative overflow-hidden">
+        <div className="relative z-10 max-w-3xl space-y-3.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 text-xs font-semibold">
+            <FlaskConical className="w-3.5 h-3.5 text-cyan-300" />
+            <span>Klinik Değerlendirme Mantığı</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Panel Mantığı: <span className="text-blue-400">Testler Neden Birlikte İstenir?</span>
+            Panel Mantığı: <span className="text-cyan-300">Testler Neden Birlikte İstenir?</span>
           </h1>
 
-          <p className="text-slate-300 text-xs sm:text-sm sm:leading-relaxed">
-            Hekimler tahlil isterken tek tek değerlere değil, organ sistemlerinin birbiriyle konuşmasını yansıtan <strong>klinik panellere</strong> bakarlar. Bir testin tek başına anlamsız olduğu yerde, panel klinik teşhisi aydınlatır.
+          <p className="text-slate-200 text-xs sm:text-sm sm:leading-relaxed">
+            Hekimler tahlil isterken tek bir satıra değil, aynı organın farklı yönlerini gösteren{' '}
+            <strong className="text-white">panellere</strong> bakarlar. Bir testin tek başına eksik
+            kaldığı yerde yanındaki diğer testler tabloyu netleştirir.
           </p>
         </div>
       </section>

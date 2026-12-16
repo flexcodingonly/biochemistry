@@ -150,35 +150,40 @@ export const TabPreparationGuide: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Hero Header */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800 relative overflow-hidden">
+      <section className="chem-hero text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-cyan-500/20 relative overflow-hidden">
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-semibold">
-            <Clock className="w-3.5 h-3.5 text-teal-400" />
-            <span>Halk Sağlığı & Pre-Analitik Güvenlik</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 text-xs font-semibold">
+            <FlaskConical className="w-3.5 h-3.5 text-cyan-300" />
+            <span>Kan Vermeden Önce Bilmeniz Gerekenler</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Tahlile Nasıl Hazırlanırım? <span className="text-teal-400">Doğru Sonucun 10 Kuralı</span>
+            Tahlile Nasıl Hazırlanırım? <span className="text-cyan-300">Doğru Sonucun 10 Kuralı</span>
           </h1>
 
-          <p className="text-slate-300 text-xs sm:text-sm sm:leading-relaxed">
-            Dünya Sağlık Örgütü (WHO), IFCC ve CDC verilerine göre laboratuvar hatalarının{' '}
-            <strong className="text-white font-bold">%70’inden fazlası</strong> kan tüpü cihaza girmeden önce, yani hastanın hazırlığı ve kan alma aşamasında gerçekleşir. Yanlış hazırlık gereksiz teşhis ve panik yaratır.
+          <p className="text-slate-200 text-xs sm:text-sm sm:leading-relaxed">
+            Dünya Sağlık Örgütü (WHO) ve IFCC verilerine göre laboratuvar hatalarının{' '}
+            <strong className="text-white">%70’inden fazlası</strong> tüp daha cihaza girmeden, yani
+            tahlil öncesi hazırlık ve kan alma sırasında ortaya çıkar. Doğru hazırlık, gereksiz
+            tekrarları ve yersiz telaşları önler.
           </p>
         </div>
       </section>
 
       {/* CRITICAL SECURITY BARRIER: DO NOT STOP MEDICATIONS */}
-      <section className="p-5 sm:p-6 rounded-3xl bg-rose-50 border-2 border-rose-300 shadow-sm flex flex-col md:flex-row items-start md:items-center gap-4">
-        <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-md">
-          <ShieldAlert className="w-7 h-7" />
+      <section className="p-5 sm:p-6 rounded-3xl bg-rose-50/90 border border-rose-200 shadow-xs flex flex-col md:flex-row items-start md:items-center gap-4">
+        <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <ShieldAlert className="w-6 h-6" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-base font-extrabold text-rose-950 tracking-tight flex items-center gap-2">
-            <span>ÖNEMLİ GÜVENLİK BARİYERİ: İLAÇLARINIZI KENDİNİZ KESMEYİNİZ!</span>
+          <h3 className="text-base font-extrabold text-rose-950 tracking-tight">
+            Önemli Hatırlatma: Düzenli ilaçlarınızı kendiniz kesmeyiniz
           </h3>
-          <p className="text-xs sm:text-sm text-rose-900 leading-relaxed">
-            Tansiyon, kalp, şeker, tiroid, sara (epilepsi) veya psikiyatri ilaçlarınızı <strong>"tahlil vereceğim" diyerek kendi kararınızla asla kesmeyiniz veya dozunu değiştirmeyiniz</strong>. Bazı ilaçlar sabah az suyla alınabilirken, bazıları kan alındıktan hemen sonra içilir. Hangi ilacı ne zaman alacağınızı mutlaka sizi takip eden hekiminize veya kan alma hemşirenize danışınız.
+          <p className="text-xs sm:text-sm text-rose-950/90 leading-relaxed">
+            Tansiyon, kalp, şeker, tiroid veya düzenli kullandığınız diğer ilaçları{' '}
+            <strong>"kan vereceğim" diyerek kendi kararınızla bırakmayın ya da dozunu değiştirmeyin</strong>.
+            Bazı ilaçlar sabah bir yudum suyla alınırken, bazıları kan verdikten hemen sonra içilir.
+            İlacınızı ne zaman alacağınızı mutlaka hekiminize veya kan alma hemşirenize sorun.
           </p>
         </div>
       </section>

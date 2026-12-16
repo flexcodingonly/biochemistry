@@ -329,19 +329,21 @@ export const TabWhyResultsChanged: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Hero Header */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800 relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-semibold">
-            <Sliders className="w-3.5 h-3.5 text-amber-400" />
-            <span>İnteraktif Laboratuvar Dedektifi</span>
+      <section className="chem-hero text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-cyan-500/20 relative overflow-hidden">
+        <div className="relative z-10 max-w-3xl space-y-3.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 text-xs font-semibold">
+            <FlaskConical className="w-3.5 h-3.5 text-cyan-300" />
+            <span>Pre-Analitik &amp; Biyolojik Varyasyon</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Laboratuvar Sonucum <span className="text-amber-400">Neden Değişti?</span>
+            Laboratuvar Sonucum <span className="text-cyan-300">Neden Değişti?</span>
           </h1>
 
-          <p className="text-slate-300 text-xs sm:text-sm sm:leading-relaxed">
-            İki tahlil arasındaki fark her zaman bir organ hastalığı anlamına gelmez. Vücudun su durumu, spor, uyku, kan alma tekniği ve masum vitamin takviyeleri tahlil kağıdındaki rakamları dramatik olarak değiştirebilir.
+          <p className="text-slate-200 text-xs sm:text-sm sm:leading-relaxed">
+            İki tahlil arasındaki fark her zaman yeni bir hastalık başladığı anlamına gelmez. Günlük
+            su tüketimi, uyku, spor, kan alma süresi veya kullanılan vitaminler rakamları
+            belirgin biçimde değiştirebilir.
           </p>
         </div>
       </section>

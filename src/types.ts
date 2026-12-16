@@ -1,4 +1,5 @@
 export type ActiveTab =
+  | 'ana-sayfa'
   | 'tahlil-rehberi'
   | 'hazirlik-rehberi'
   | 'organ-tahlilleri'

@@ -161,59 +161,69 @@ export const TabTumorMarkers: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Hero Header */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-rose-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800 relative overflow-hidden">
+      <section className="chem-hero text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-cyan-500/20 relative overflow-hidden">
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 text-xs font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5 text-rose-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 text-rose-200 border border-rose-400/30 text-xs font-semibold">
+            <Microscope className="w-3.5 h-3.5 text-rose-300" />
             <span>Bilimsel Gerçekler & Klinik Kılavuzlar</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Tümör Belirteçleri: <span className="text-rose-400">Doğrular ve Yanılgılar</span>
+            Tümör Belirteçleri: <span className="text-rose-300">Doğrular ve Yanılgılar</span>
           </h1>
 
-          <p className="text-slate-300 text-xs sm:text-sm sm:leading-relaxed">
-            Halk arasında en çok endişe ve paniğe yol açan laboratuvar test grubu tümör belirteçleridir (markerlar). Bilimsel kanıtlarla bu testlerin gerçek amacını öğrenin.
+          <p className="text-slate-200 text-xs sm:text-sm sm:leading-relaxed">
+            Hastalarımızı en çok endişelendiren test grubu genellikle tümör belirteçleridir.
+            Burada her belirtecin gerçek kullanım amacını ve iyi huylu yükselme nedenlerini sade bir
+            dille inceleyebilirsiniz.
           </p>
         </div>
       </section>
 
       {/* MANDATORY PROMINENT SAFETY WARNING BOX */}
-      <section className="p-6 sm:p-8 rounded-3xl bg-amber-50 border-2 border-amber-300 shadow-md space-y-3">
+      <section className="p-6 sm:p-8 rounded-3xl bg-amber-50/90 border border-amber-200 shadow-xs space-y-3">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md">
-            <AlertTriangle className="w-7 h-7" />
+          <div className="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <AlertTriangle className="w-6 h-6" />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <h2 className="text-lg sm:text-xl font-extrabold text-amber-950 tracking-tight">
-              TÜMÖR BELİRTECİ YÜKSEKLİĞİ TEK BAŞINA KANSER TANISI KOYDURMAZ!
+              Tümör belirteci yüksekliği tek başına kanser tanısı koydurmaz
             </h2>
-            <p className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium">
-              Çoğu tümör belirteci <strong>sağlıklı toplumda genel kanser tarama testi DEĞİLDİR</strong>. Basit bir iltihap, adet dönemi, sigara kullanımı, safra taşı veya iyi huylu doku büyümeleri bu değerleri belirgin şekilde yükseltebilir. Tahlil kağıdındaki kırmızı renkli bir marker sonucu kanser olduğunuz anlamına gelmez; mutlaka doktorunuzla görüşünüz.
+            <p className="text-xs sm:text-sm text-amber-950/90 leading-relaxed">
+              Çoğu tümör belirteci <strong>sağlıklı bireylerde genel kanser tarama testi değildir</strong>.
+              Basit bir iltihap, adet dönemi, sigara kullanımı, safra taşı veya iyi huylu doku
+              büyümeleri bu değerleri yükseltebilir. Raporunuzda sınır üstü bir değer gördüğünüzde
+              paniklemeden hekiminizle görüşün.
             </p>
           </div>
         </div>
       </section>
 
       {/* Comparison: Tarama Testi vs Tedavi Takibi */}
-      <section className="grid md:grid-cols-2 gap-4 text-xs">
-        <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
+      <section className="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div className="p-5 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-2">
           <div className="flex items-center gap-2 font-bold text-rose-950 text-sm">
-            <XCircle className="w-5 h-5 text-rose-600" />
-            <span>Neden Genel Tarama Testi Değildir?</span>
+            <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            <span>Neden genel tarama testi değildir?</span>
           </div>
-          <p className="text-rose-900 leading-relaxed">
-            İdeal bir tarama testinin duyarlılığı ve özgüllüğü %95’in üzerinde olmalıdır. Oysa tümör belirteçleri erken evrede kanda hiç yükselmeyebilir (yanıltıcı negatiflik) veya tamamen sağlıklı kişilerde iyi huylu nedenlerle yüksek çıkabilir (yanıltıcı pozitiflik). Bu durum gereksiz biyopsilere ve büyük psikolojik travmalara yol açar.
+          <p className="text-rose-950/85 leading-relaxed text-xs sm:text-sm">
+            Erken evrede tümör belirteçleri kanda hiç yükselmeyebilir; tersine tamamen sağlıklı
+            kişilerde basit bir enfeksiyonla bile yüksek çıkabilir. Bu yüzden şikayeti olmayan
+            bireylerde tek başına tarama amaçlı kullanılması gereksiz endişe ve işlemlere yol açar.
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+        <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
           <div className="flex items-center gap-2 font-bold text-emerald-950 text-sm">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-            <span>Gerçek ve En Değerli Kullanım Alanı Nedir?</span>
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <span>Asıl kullanım alanı nedir?</span>
           </div>
-          <p className="text-emerald-900 leading-relaxed">
-            Tümör belirteçleri onkolojide <strong>"tedavi yanıtı ve nüks radarı"</strong> olarak paha biçilmezdir. Teşhisi konmuş bir hastada ameliyat veya kemoterapi sonrası marker seviyesinin sıfıra inmesi tedavinin başarısını kanıtlar. Aylar sonra tekrar yükselmeye başlaması ise henüz tomografide bile görünmeyen nüksü haber verir.
+          <p className="text-emerald-950/85 leading-relaxed text-xs sm:text-sm">
+            Asıl değerleri <strong>tedavi başarısını ve nüks riskini izlemektir</strong>. Tanı
+            konmuş bir hastada ameliyat ya da tedavi sonrası değerin düşmesi olumlu yanıtı; aylar
+            sonra yeniden yükselişe geçmesi ise hekimin daha yakından incelemesi gereken durumu
+            gösterir.
           </p>
         </div>
       </section>
