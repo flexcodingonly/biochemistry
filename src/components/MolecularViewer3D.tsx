@@ -165,9 +165,18 @@ export const MolecularViewer3D: React.FC = () => {
     });
     resizeObserver.observe(container);
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // Animation Loop
     const animate = () => {
-      if (moleculeGroupRef.current && isAutoRotating && !isDraggingRef.current) {
+      if (
+        moleculeGroupRef.current &&
+        isAutoRotating &&
+        !isDraggingRef.current &&
+        !prefersReducedMotion
+      ) {
         moleculeGroupRef.current.rotation.y += 0.006;
         moleculeGroupRef.current.rotation.x += 0.002;
       }
@@ -299,11 +308,13 @@ export const MolecularViewer3D: React.FC = () => {
       {/* Molecule Header bar */}
       <div className="p-4 sm:p-6 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-cyan-50/50 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-cyan-100 text-cyan-800 border border-cyan-200">
-              3D İnteraktif Moleküler Laboratuvar
+              3B Eğitimsel Şematik Molekül Modeli
             </span>
-            <span className="text-xs text-slate-500 font-mono">Three.js Engine</span>
+            <span className="text-[11px] text-slate-500">
+              Şematik gösterimdir; kristalografik 3B koordinat yerine kavramsal bağ düzenini yansıtır
+            </span>
           </div>
           <h3 className="text-2xl font-bold text-slate-900 mt-1 flex items-center gap-3">
             <span>{selectedMolecule.name}</span>

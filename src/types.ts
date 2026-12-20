@@ -8,6 +8,12 @@ export type ActiveTab =
   | 'neden-degisti'
   | 'perde-arkasi'
   | 'ne-yapar'
+  | 'interferans-atlasi'
+  | 'hesaplayicilar'
+  | 'ilac-duzeyi'
+  | 'test-secimi'
+  | 'referans-lab'
+  | 'uzman-hub'
   | 'hakkimizda';
 
 export interface LabTestInfo {

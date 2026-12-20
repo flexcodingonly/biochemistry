@@ -23,7 +23,10 @@ export const MolecularBackground: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId: number = 0;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -418,7 +421,9 @@ export const MolecularBackground: React.FC = () => {
         }
       });
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
     render();
@@ -427,7 +432,7 @@ export const MolecularBackground: React.FC = () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
@@ -440,14 +445,6 @@ export const MolecularBackground: React.FC = () => {
 
       {/* Interactive canvas with biochemistry objects & formulas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-75" />
-
-      {/* Sterile cleanroom laser alignment lines on corners */}
-      <div className="hidden lg:block absolute top-6 left-6 font-mono text-[9px] text-cyan-800/40 tracking-widest select-none">
-        + LAB_GRID: 40nm CALIBRATED // NIST-SRM
-      </div>
-      <div className="hidden lg:block absolute bottom-6 right-6 font-mono text-[9px] text-cyan-800/40 tracking-widest select-none">
-        ISO 15189 CLINICAL ACCREDITED // 37.0°C
-      </div>
     </div>
   );
 };

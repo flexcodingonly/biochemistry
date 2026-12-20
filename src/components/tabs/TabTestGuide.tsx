@@ -295,7 +295,7 @@ export const TabTestGuide: React.FC<Props> = ({
         </div>
 
         {/* Category Horizontal Filter Bar with Counts */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
           {ANALYTE_CATEGORIES.map((cat) => {
             const isSelected = selectedCategory === cat.id;
             const count = categoryCounts[cat.id] || 0;
@@ -394,7 +394,7 @@ export const TabTestGuide: React.FC<Props> = ({
 
         {/* Right Standardized Single Card */}
         <div ref={detailCardRef} className="lg:col-span-8 space-y-6 scroll-mt-24">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-8 space-y-6">
+          <div className="premium-spotlight-card rounded-3xl p-5 sm:p-8 space-y-6">
             {/* Top Card Identity Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
               <div className="space-y-1">
@@ -485,98 +485,98 @@ export const TabTestGuide: React.FC<Props> = ({
             {/* Standardized 10 Essential Questions Format */}
             <div className="space-y-4 text-xs sm:text-sm">
               {/* 1. Bu Test Nedir ve Ne İşe Yarar? */}
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5">
-                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-bold font-mono">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 space-y-1.5 shadow-2xs">
+                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2.5">
+                  <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-sky-700 to-cyan-600 text-white flex items-center justify-center text-xs font-bold font-mono shrink-0">
                     1
                   </span>
                   <span>{currentTest.shortName} Nedir ve Ne İşe Yarar?</span>
                 </h4>
-                <p className="text-slate-600 leading-relaxed pl-8 text-xs sm:text-sm">
+                <p className="text-slate-700 leading-relaxed pl-0 sm:pl-8 text-xs sm:text-sm">
                   {currentTest.description} {currentTest.clinicalSignificance}
                 </p>
               </div>
 
               {/* 2. Neden İstenir? */}
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5">
-                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-bold font-mono">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 space-y-1.5 shadow-2xs">
+                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2.5">
+                  <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-sky-700 to-cyan-600 text-white flex items-center justify-center text-xs font-bold font-mono shrink-0">
                     2
                   </span>
                   <span>{currentTest.shortName} Testi Neden İstenir?</span>
                 </h4>
-                <p className="text-slate-600 leading-relaxed pl-8 text-xs sm:text-sm">
+                <p className="text-slate-700 leading-relaxed pl-0 sm:pl-8 text-xs sm:text-sm">
                   {extendedDetails.whyRequested}
                 </p>
               </div>
 
               {/* 3. Hangi Örnekte Çalışılır? */}
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5">
-                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-bold font-mono">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 space-y-1.5 shadow-2xs">
+                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2.5">
+                  <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-sky-700 to-cyan-600 text-white flex items-center justify-center text-xs font-bold font-mono shrink-0">
                     3
                   </span>
                   <span>Hangi Örnekte Çalışılır?</span>
                 </h4>
-                <p className="pl-8 text-slate-600 leading-relaxed text-xs sm:text-sm">
+                <p className="pl-0 sm:pl-8 text-slate-700 leading-relaxed text-xs sm:text-sm">
                   Bu parametre <strong>{currentTest.sampleType}</strong> örneğinden çalışılır. Vakumlu numune alma sisteminde uygun tüp/kap: <strong>{currentTest.tubeType}</strong>.
                 </p>
               </div>
 
               {/* 4. Açlık Gerekir mi? */}
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5">
-                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-bold font-mono">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 space-y-1.5 shadow-2xs">
+                <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2.5">
+                  <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-sky-700 to-cyan-600 text-white flex items-center justify-center text-xs font-bold font-mono shrink-0">
                     4
                   </span>
                   <span>Açlık Gerekir mi?</span>
                 </h4>
-                <div className="pl-8 text-slate-600 space-y-1 text-xs sm:text-sm">
-                  <p className="font-semibold text-slate-800">
+                <div className="pl-0 sm:pl-8 text-slate-700 space-y-1 text-xs sm:text-sm">
+                  <p className="font-semibold text-slate-900">
                     {currentTest.fastingRequired
                       ? 'Evet — En az 8-12 saatlik gece açlığı önerilir (sade su içilebilir).'
                       : 'Hayır — Rutin açlık zorunlu değildir.'}
                   </p>
-                  <p className="text-slate-600 leading-relaxed">{currentTest.preparation}</p>
+                  <p className="text-slate-700 leading-relaxed">{currentTest.preparation}</p>
                 </div>
               </div>
 
               {/* 5 & 6. Yüksekliği ve Düşüklüğü */}
               <div className="grid md:grid-cols-2 gap-3">
-                <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+                <div className="p-4 rounded-2xl bg-rose-50/75 border border-rose-200 space-y-1.5">
                   <h4 className="font-bold text-rose-950 text-xs sm:text-sm flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-md bg-rose-200 text-rose-900 flex items-center justify-center text-xs font-bold font-mono">
+                    <span className="w-5 h-5 rounded-md bg-rose-200 text-rose-900 flex items-center justify-center text-xs font-bold font-mono shrink-0">
                       5
                     </span>
                     <span>{currentTest.shortName} Yüksekliği Neyle İlişkili Olabilir?</span>
                   </h4>
-                  <p className="text-rose-900 leading-relaxed text-xs pl-7">
+                  <p className="text-rose-900 leading-relaxed text-xs pl-0 sm:pl-7">
                     {currentTest.highMeaning}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-1.5">
+                <div className="p-4 rounded-2xl bg-blue-50/75 border border-blue-200 space-y-1.5">
                   <h4 className="font-bold text-blue-950 text-xs sm:text-sm flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-md bg-blue-200 text-blue-900 flex items-center justify-center text-xs font-bold font-mono">
+                    <span className="w-5 h-5 rounded-md bg-blue-200 text-blue-900 flex items-center justify-center text-xs font-bold font-mono shrink-0">
                       6
                     </span>
                     <span>{currentTest.shortName} Düşüklüğü Neyle İlişkili Olabilir?</span>
                   </h4>
-                  <p className="text-blue-900 leading-relaxed text-xs pl-7">
+                  <p className="text-blue-900 leading-relaxed text-xs pl-0 sm:pl-7">
                     {currentTest.lowMeaning}
                   </p>
                 </div>
               </div>
 
               {/* 7. Sonucu Neler Bozabilir? */}
-              <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
+              <div className="p-4 rounded-2xl bg-amber-50/65 border border-amber-200 space-y-2">
                 <h4 className="font-bold text-amber-950 text-sm flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-amber-200 text-amber-900 flex items-center justify-center text-xs font-bold font-mono">
+                  <span className="w-6 h-6 rounded-lg bg-amber-200 text-amber-900 flex items-center justify-center text-xs font-bold font-mono shrink-0">
                     7
                   </span>
                   <span>Sonucu Neler Bozabilir? (İnterferans & Hazırlık Etkenleri)</span>
                 </h4>
-                <ul className="pl-8 space-y-1.5 text-amber-950 text-xs sm:text-sm">
+                <ul className="pl-0 sm:pl-8 space-y-1.5 text-amber-950 text-xs sm:text-sm">
                   {extendedDetails.whatCanAlter.map((factor, idx) => (
                     <li key={idx} className="leading-relaxed">
                       • {factor}
@@ -586,17 +586,17 @@ export const TabTestGuide: React.FC<Props> = ({
               </div>
 
               {/* 8. Referans Aralığı Neden Değişir? */}
-              <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-2">
+              <div className="p-4 rounded-2xl bg-indigo-50/65 border border-indigo-200 space-y-2">
                 <h4 className="font-bold text-indigo-950 text-sm flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-indigo-200 text-indigo-900 flex items-center justify-center text-xs font-bold font-mono">
+                  <span className="w-6 h-6 rounded-lg bg-indigo-200 text-indigo-900 flex items-center justify-center text-xs font-bold font-mono shrink-0">
                     8
                   </span>
                   <span>Referans Aralığı Neden Laboratuvara Göre Değişir?</span>
                 </h4>
-                <p className="text-indigo-950 leading-relaxed pl-8 text-xs sm:text-sm">
+                <p className="text-indigo-950 leading-relaxed pl-0 sm:pl-8 text-xs sm:text-sm">
                   {extendedDetails.whyRefVaries}
                 </p>
-                <div className="pl-8 pt-1 text-xs text-indigo-800 font-semibold flex items-center gap-1.5">
+                <div className="pl-0 sm:pl-8 pt-1 text-xs text-indigo-900 font-semibold flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
                   <span>Sonuçlarınızı daima kendi raporunuzda basılı referans sınırlarıyla kıyaslayınız.</span>
                 </div>
@@ -605,15 +605,15 @@ export const TabTestGuide: React.FC<Props> = ({
               {/* 9. Hangi Testlerle Birlikte Değerlendirilir? */}
               <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
                 <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-bold font-mono">
+                  <span className="w-6 h-6 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center text-xs font-bold font-mono shrink-0">
                     9
                   </span>
                   <span>Hangi Testlerle Birlikte Değerlendirilir?</span>
                 </h4>
-                <p className="text-slate-600 pl-8 text-xs">
+                <p className="text-slate-600 pl-0 sm:pl-8 text-xs">
                   Hiçbir laboratuvar testi tek başına tanı koydurmaz; şu ilişkili testlere tıklayarak hemen inceleyebilirsiniz:
                 </p>
-                <div className="pl-8 flex flex-wrap gap-2 pt-1">
+                <div className="pl-0 sm:pl-8 flex flex-wrap gap-2 pt-1">
                   {extendedDetails.relatedTests.map((relId) => {
                     const relTest = LAB_REFERENCE_CATALOG.find((t) => t.id === relId);
                     if (!relTest) return null;
@@ -638,12 +638,12 @@ export const TabTestGuide: React.FC<Props> = ({
               {/* 10. Bilimsel Kaynaklar */}
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <h4 className="font-bold text-slate-900 text-xs flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-md bg-slate-200 text-slate-800 flex items-center justify-center text-xs font-bold font-mono">
+                  <span className="w-5 h-5 rounded-md bg-slate-200 text-slate-800 flex items-center justify-center text-xs font-bold font-mono shrink-0">
                     10
                   </span>
                   <span>Bilimsel Kaynaklar & Kılavuzlar</span>
                 </h4>
-                <div className="pl-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+                <div className="pl-0 sm:pl-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
                   {extendedDetails.guidelineSources.map((source, i) => (
                     <span key={i} className="inline-flex items-center gap-1">
                       <ExternalLink className="w-3 h-3 text-cyan-600" />

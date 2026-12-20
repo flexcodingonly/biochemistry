@@ -26,12 +26,110 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
   const [formEmail, setFormEmail] = useState('');
   const [formTopic, setFormTopic] = useState('genel');
   const [formMessage, setFormMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [lastSubmitAt, setLastSubmitAt] = useState<number>(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [deliveryStatus, setDeliveryStatus] = useState<{
+    mode: 'mailto' | 'copied';
+    subject: string;
+    body: string;
+  } | null>(null);
+  const [copiedFeedback, setCopiedFeedback] = useState(false);
+
+  const TOPIC_LABELS: Record<string, string> = {
+    genel: 'Genel Soru / Geri Bildirim',
+    'test-talebi': 'Yeni Tahlil Konusu Eklenmesi Talebi',
+    'tahlil-sorusu': 'Tahlil Öncesi Hazırlık Sorusu',
+    akademik: 'Bilimsel / Akademik İletişim',
+  };
+
+  const buildMailPayload = () => {
+    const cleanName = formName.trim().slice(0, 80);
+    const cleanEmail = formEmail.trim().slice(0, 120);
+    const cleanMsg = formMessage.trim().slice(0, 1500);
+    const topicLabel = TOPIC_LABELS[formTopic] || 'Genel İletişim';
+    const subject = `[SonmezBiyokimya - ${topicLabel}] ${cleanName}`;
+    const body = [
+      `Gönderen Adı: ${cleanName}`,
+      `Yanıt E-Postası: ${cleanEmail}`,
+      `Konu: ${topicLabel}`,
+      '',
+      'İleti:',
+      cleanMsg,
+      '',
+      '---',
+      'Not: Bu ileti yalnızca genel eğitim ve bilgilendirme amaçlıdır; kişisel sağlık/kimlik verisi içermez.',
+    ].join('\n');
+    return { cleanName, cleanEmail, cleanMsg, subject, body };
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formName || !formMessage) return;
-    setSubmitted(true);
+    setFormError(null);
+
+    if (honeypot.trim() !== '') {
+      setFormError('Form doğrulaması başarısız oldu.');
+      return;
+    }
+
+    const now = Date.now();
+    if (lastSubmitAt && now - lastSubmitAt < 60_000) {
+      const waitSec = Math.ceil((60_000 - (now - lastSubmitAt)) / 1000);
+      setFormError(
+        `Çok sık gönderim denemesi engellendi. Lütfen ${waitSec} saniye sonra tekrar deneyin.`
+      );
+      return;
+    }
+
+    const { cleanName, cleanEmail, cleanMsg, subject, body } = buildMailPayload();
+    if (cleanName.length < 2) {
+      setFormError('Lütfen en az 2 karakter uzunluğunda adınızı yazın.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setFormError('Lütfen geçerli bir e-posta adresi girin.');
+      return;
+    }
+    if (cleanMsg.length < 10) {
+      setFormError('Lütfen sorunuzu veya geri bildiriminizi en az 10 karakter olarak yazın.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const mailtoHref = `mailto:sonmezbiyokimya@gmail.com?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`;
+      const link = document.createElement('a');
+      link.href = mailtoHref;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setLastSubmitAt(now);
+      setDeliveryStatus({ mode: 'mailto', subject, body });
+    } catch {
+      setFormError(
+        'E-posta istemcisi otomatik açılamadı. Aşağıdaki kopyalama düğmesini kullanarak sonmezbiyokimya@gmail.com adresine doğrudan e-posta gönderebilirsiniz.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleCopyDraft = async () => {
+    const payload = deliveryStatus || buildMailPayload();
+    try {
+      await navigator.clipboard.writeText(
+        `Alıcı: sonmezbiyokimya@gmail.com\nKonu: ${payload.subject}\n\n${payload.body}`
+      );
+      setCopiedFeedback(true);
+      setTimeout(() => setCopiedFeedback(false), 3000);
+    } catch {
+      setFormError('Tarayıcı panoya erişemedi; lütfen sonmezbiyokimya@gmail.com adresini manuel kopyalayın.');
+    }
   };
 
   return (
@@ -77,7 +175,7 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
               <h2 className="text-2xl font-bold text-white">Dr. Behçet Kemal Sönmez</h2>
               <p className="text-xs text-cyan-300 font-medium mt-0.5 flex items-center justify-center gap-1.5">
                 <FlaskConical className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Klinik Biyokimya &amp; Laboratuvar Tıbbı Doktoru</span>
+                <span>Klinik Biyokimya &amp; Laboratuvar Tıbbı Uzmanı</span>
               </p>
             </div>
 
@@ -103,8 +201,8 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
 
             <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
               Merhaba, ben <strong>Dr. Behçet Kemal Sönmez</strong>. Yıllardır klinik biyokimya
-              laboratuvarlarının başında, her gün binlerce kan ve idrar örneğinin analizini yöneten
-              bir hekim olarak en sık karşılaştığım sorun; hastalarımızın ellerine geçen tahlil
+              laboratuvarlarında kan ve idrar örneklerinin analiz süreçlerini değerlendiren bir
+              hekim olarak en sık karşılaştığım sorun; hastalarımızın ellerine geçen tahlil
               kağıtlarındaki kırmızı renkli rakamları görünce yaşadıkları endişe oluyor.
             </p>
 
@@ -113,7 +211,7 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
               senaryolara veya yanlış takviye önerilerine sürükleyebiliyor.{' '}
               <strong className="text-white">SonmezBiyokimya</strong>; bu karmaşayı azaltmak ve
               laboratuvar tıbbına dair doğru, güncel bilgileri sade bir dille paylaşmak için
-              bizzat tarafımdan hazırlanmıştır.
+              hazırlanmıştır.
             </p>
 
             <div className="pt-2 grid sm:grid-cols-3 gap-3 text-xs">
@@ -128,7 +226,7 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
                 <Microscope className="w-4 h-4 text-cyan-400 mb-1.5" />
                 <span className="font-semibold block text-white">Bilimsel Kılavuzlar</span>
                 <span className="text-slate-300 text-[11px]">
-                  IFCC ve AACC standartlarıyla uyumlu içerik
+                  IFCC, EFLM ve güncel kılavuzlarla uyumlu
                 </span>
               </div>
               <div className="p-3.5 bg-white/[0.08] rounded-2xl border border-white/15">
@@ -144,20 +242,22 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
       </section>
 
       {/* Contact & Question Box to Dr. Behçet Kemal Sönmez */}
-      <section className="lab-card rounded-3xl p-6 sm:p-10 border-2 border-cyan-500/20 shadow-xl">
+      <section className="premium-spotlight-card rounded-3xl p-6 sm:p-10">
         <div className="grid lg:grid-cols-2 gap-8 items-start">
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-semibold">
               <MessageSquare className="w-3.5 h-3.5 text-sky-700" />
-              <span>İletişim &amp; Soru Gönder</span>
+              <span>Doğrudan E-Posta İletişimi</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-              Dr. Behçet Kemal Sönmez’e Soru Gönderin
+              İletişim &amp; Konu Önerisi Gönderin
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Sitede yer almasını istediğiniz bir biyokimya konusu, merak ettiğiniz bir tahlil
-              terimi veya geri bildiriminiz varsa doğrudan Dr. Behçet Kemal Sönmez’e
-              iletebilirsiniz.
+              Sitede yer almasını istediğiniz bir biyokimya konusu, düzeltme önerisi veya akademik
+              geri bildiriminizi kendi e-posta uygulamanız aracılığıyla doğrudan{' '}
+              <strong>sonmezbiyokimya@gmail.com</strong> adresine iletebilirsiniz. Statik web
+              yapısı gereği mesajlarınız sunucuda saklanmaz; cihazınızdaki e-posta istemcisi ile
+              gönderim yapılır.
             </p>
 
             <div className="space-y-2 text-xs text-slate-700 pt-2">
@@ -175,10 +275,17 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
               </div>
             </div>
 
-            <div className="p-4 bg-amber-50/90 rounded-2xl border border-amber-200 text-xs text-amber-950 leading-relaxed">
-              <strong>Tıbbi Hatırlatma:</strong> Bu form aracılığıyla acil tıbbi durumlar veya
-              kişisel reçete/tedavi talepleri değerlendirilmez. Acil durumlarda lütfen 112 Acil
-              Servis’e başvurun.
+            <div className="p-4 bg-amber-50/90 rounded-2xl border border-amber-200 text-xs text-amber-950 leading-relaxed space-y-1.5">
+              <div>
+                <strong>Gizlilik ve Klinik Güvenlik Uyarısı:</strong> Lütfen iletişim metnine{' '}
+                <strong>T.C. kimlik numarası, telefon numarası, hasta barkodu, laboratuvar PDF’i veya kişisel sağlık kayıtlarınızı</strong>{' '}
+                eklemeyiniz.
+              </div>
+              <div>
+                Acil tıbbi durumlar, kişisel tanı koyma veya ilaç/tedavi değişikliği talepleri
+                elektronik iletişim üzerinden değerlendirilmez. Acil durumlarda 112 Acil Servis’e
+                veya en yakın sağlık kuruluşuna başvurunuz.
+              </div>
             </div>
 
             {onNavigate && (
@@ -199,32 +306,95 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
             )}
           </div>
 
-          {/* Form */}
+          {/* Validated Email Launcher & Copy Fallback */}
           <div className="bg-slate-50/80 p-6 rounded-2xl border border-slate-200">
-            {submitted ? (
-              <div className="text-center py-10 space-y-3">
-                <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h3 className="text-lg font-bold text-slate-900">Mesajınız Alındı</h3>
-                <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto">
-                  Dr. Behçet Kemal Sönmez’e iletiniz ulaştı. İlginiz ve katkınız için teşekkür
-                  ederiz.
-                </p>
+            {deliveryStatus ? (
+              <div className="py-5 space-y-4">
+                <div className="flex items-start gap-3 p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                  <Mail className="w-6 h-6 text-sky-700 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <h3 className="text-base font-bold text-slate-900">
+                      E-Posta Taslağınız Hazırlandı
+                    </h3>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      Bu site sunucusuz (statik) çalıştığı için mesajınız tarayıcı üzerinden
+                      otomatik olarak gönderilmemiştir. Cihazınızdaki e-posta uygulaması açıldıysa
+                      gönder düğmesine basarak iletiyi tamamlayabilirsiniz.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-3.5 bg-white rounded-xl border border-slate-200 text-xs space-y-1">
+                  <span className="font-semibold text-slate-500 block">Alıcı:</span>
+                  <span className="font-mono font-bold text-slate-900 block">
+                    sonmezbiyokimya@gmail.com
+                  </span>
+                  <span className="font-semibold text-slate-500 block pt-1">Konu:</span>
+                  <span className="text-slate-800 block break-words">{deliveryStatus.subject}</span>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={`mailto:sonmezbiyokimya@gmail.com?subject=${encodeURIComponent(
+                      deliveryStatus.subject
+                    )}&body=${encodeURIComponent(deliveryStatus.body)}`}
+                    className="flex-1 py-2.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold text-center transition-colors"
+                  >
+                    E-Posta Uygulamasını Tekrar Aç
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyDraft}
+                    className="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold transition-colors"
+                  >
+                    {copiedFeedback ? 'Panoya Kopyalandı' : 'Metni Kopyala'}
+                  </button>
+                </div>
+
                 <button
-                  onClick={() => setSubmitted(false)}
-                  className="mt-2 text-xs text-sky-700 font-semibold hover:underline"
+                  type="button"
+                  onClick={() => setDeliveryStatus(null)}
+                  className="text-xs text-sky-700 font-semibold hover:underline"
                 >
-                  Yeni bir mesaj yaz
+                  İletiyi düzenle veya yeni taslak oluştur
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 text-xs sm:text-sm">
+              <form onSubmit={handleSubmit} className="space-y-4 text-xs sm:text-sm" noValidate>
+                {/* Anti-spam honeypot field */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Web sitesi</label>
+                  <input
+                    id="contact-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
+                {formError && (
+                  <div
+                    role="alert"
+                    className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-medium"
+                  >
+                    {formError}
+                  </div>
+                )}
+
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1 text-xs">
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-semibold text-slate-700 mb-1 text-xs"
+                  >
                     Adınız Soyadınız:
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
+                    maxLength={80}
                     placeholder="Örn: Ahmet Yılmaz"
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
@@ -233,12 +403,17 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1 text-xs">
-                    E-Posta Adresiniz:
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-semibold text-slate-700 mb-1 text-xs"
+                  >
+                    Yanıt E-Posta Adresiniz:
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     required
+                    maxLength={120}
                     placeholder="ornek@eposta.com"
                     value={formEmail}
                     onChange={(e) => setFormEmail(e.target.value)}
@@ -247,10 +422,14 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1 text-xs">
+                  <label
+                    htmlFor="contact-topic"
+                    className="block font-semibold text-slate-700 mb-1 text-xs"
+                  >
                     İlgili Konu Başlığı:
                   </label>
                   <select
+                    id="contact-topic"
                     value={formTopic}
                     onChange={(e) => setFormTopic(e.target.value)}
                     className="w-full p-3 rounded-xl bg-white border border-slate-200 focus:border-sky-600 outline-none transition-all"
@@ -263,26 +442,41 @@ export const TabAboutDoctor: React.FC<Props> = ({ onNavigate }) => {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1 text-xs">
-                    Mesajınız:
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-semibold text-slate-700 mb-1 text-xs"
+                  >
+                    Mesajınız (kişisel sağlık kaydı paylaşmayınız):
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     required
-                    placeholder="Merak ettiğiniz konuyu veya geri bildiriminizi detaylıca yazabilirsiniz..."
+                    maxLength={1500}
+                    placeholder="Merak ettiğiniz genel biyokimya konusunu veya geri bildiriminizi yazabilirsiniz..."
                     value={formMessage}
                     onChange={(e) => setFormMessage(e.target.value)}
                     className="w-full p-3 rounded-xl bg-white border border-slate-200 focus:border-sky-600 outline-none transition-all resize-none"
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full py-3 bg-gradient-to-r from-[#071529] via-[#0c3554] to-[#0e7490] hover:brightness-110 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>Dr. Behçet Kemal Sönmez’e İlet</span>
-                </button>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="flex-1 py-3 bg-gradient-to-r from-[#071529] via-[#0c3554] to-[#0e7490] hover:brightness-110 disabled:opacity-60 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>{isSubmitting ? 'Hazırlanıyor...' : 'E-Posta İle Gönder'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyDraft}
+                    className="px-4 py-3 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold rounded-xl text-xs transition-colors"
+                  >
+                    {copiedFeedback ? 'Kopyalandı' : 'Taslağı Kopyala'}
+                  </button>
+                </div>
               </form>
             )}
           </div>

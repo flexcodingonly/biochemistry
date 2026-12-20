@@ -5,18 +5,25 @@ import { buildTabUrl, getTestSearchKeywords } from '../../utils/seo';
 import {
   ArrowRight,
   Atom,
+  Award,
   Beaker,
+  Calculator,
+  ClipboardCheck,
   Clock,
+  Cpu,
   Dna,
   Droplet,
+  Droplets,
   Eye,
   FlaskConical,
   HeartHandshake,
   Layers,
   MessageSquare,
   Microscope,
+  Pill,
   Search,
   ShieldCheck,
+  Sliders,
   Sparkles,
   Stethoscope,
   TestTube2,
@@ -152,40 +159,40 @@ export const TabHomePage: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
               SonmezBiyokimya’nın Kuruluş Hikâyesi ve Amacı
             </h1>
 
-            <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
+            <p className="text-slate-100/95 text-sm sm:text-[15px] leading-relaxed">
               Merhaba, ben <strong>Dr. Behçet Kemal Sönmez</strong>. Yıllardır klinik biyokimya
               laboratuvarlarının başında, her gün binlerce kan ve idrar örneğinin analizini yöneten
               bir hekim olarak en sık karşılaştığım sorun; hastalarımızın ellerine geçen tahlil
               kağıtlarındaki kırmızı renkli rakamları görünce yaşadıkları endişe oluyor.
             </p>
 
-            <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
+            <p className="text-slate-200 text-sm sm:text-[15px] leading-relaxed">
               İnternette aratılan tek bir test adı, çoğu zaman kişiyi tıbbi dayanağı olmayan
               senaryolara veya yanlış takviye önerilerine sürükleyebiliyor.{' '}
               <strong className="text-white">SonmezBiyokimya</strong>; bu karmaşayı azaltmak ve
-              laboratuvar tıbbına dair doğru, güncel bilgileri sade bir dille paylaşmak için
-              bizzat tarafımdan hazırlanmıştır.
+              laboratuvar tıbbına dair doğru, güncel bilgileri her yaş için anlaşılır ve sade bir dille
+              paylaşmak üzere hazırlanmıştır.
             </p>
 
             <div className="pt-2 grid sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3.5 bg-white/[0.08] rounded-2xl border border-white/15">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 mb-1.5" />
-                <span className="font-semibold block text-white">Etik ve Bağımsız</span>
-                <span className="text-slate-300 text-[11px]">
+              <div className="p-4 bg-white/[0.09] hover:bg-white/[0.13] rounded-2xl border border-white/15 transition-colors">
+                <ShieldCheck className="w-4 h-4 text-emerald-300 mb-1.5" />
+                <span className="font-bold block text-white text-[13px]">Etik ve Bağımsız</span>
+                <span className="text-slate-200/90 text-xs leading-snug block mt-0.5">
                   Yalnızca halk sağlığı ve doğru bilgilendirme
                 </span>
               </div>
-              <div className="p-3.5 bg-white/[0.08] rounded-2xl border border-white/15">
-                <Microscope className="w-4 h-4 text-cyan-400 mb-1.5" />
-                <span className="font-semibold block text-white">Bilimsel Kılavuzlar</span>
-                <span className="text-slate-300 text-[11px]">
+              <div className="p-4 bg-white/[0.09] hover:bg-white/[0.13] rounded-2xl border border-white/15 transition-colors">
+                <Microscope className="w-4 h-4 text-cyan-300 mb-1.5" />
+                <span className="font-bold block text-white text-[13px]">Bilimsel Kılavuzlar</span>
+                <span className="text-slate-200/90 text-xs leading-snug block mt-0.5">
                   IFCC ve AACC standartlarıyla uyumlu içerik
                 </span>
               </div>
-              <div className="p-3.5 bg-white/[0.08] rounded-2xl border border-white/15">
+              <div className="p-4 bg-white/[0.09] hover:bg-white/[0.13] rounded-2xl border border-white/15 transition-colors">
                 <HeartHandshake className="w-4 h-4 text-sky-300 mb-1.5" />
-                <span className="font-semibold block text-white">Bilinçli Hasta</span>
-                <span className="text-slate-300 text-[11px]">
+                <span className="font-bold block text-white text-[13px]">Bilinçli Hasta</span>
+                <span className="text-slate-200/90 text-xs leading-snug block mt-0.5">
                   Hekimiyle doğru iletişim kurabilen toplum
                 </span>
               </div>
@@ -221,11 +228,11 @@ export const TabHomePage: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
                   e.preventDefault();
                   onNavigate('tahlil-rehberi');
                 }}
-                className="px-4 py-3 rounded-2xl bg-gradient-to-r from-[#071529] via-[#0c3554] to-[#0e7490] hover:brightness-110 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-cyan-900/20 transition-all whitespace-nowrap"
+                className="px-4 py-3 rounded-2xl cool-cta-gradient text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all whitespace-nowrap"
               >
-                <Sparkles className="w-4 h-4 text-cyan-300" />
+                <Sparkles className="w-4 h-4 text-cyan-200" />
                 <span>Tahlil Rehberi ({LAB_REFERENCE_CATALOG.length} Test)</span>
-                <ArrowRight className="w-4 h-4 text-cyan-300" />
+                <ArrowRight className="w-4 h-4 text-cyan-200" />
               </a>
               <a
                 href={buildTabUrl('hazirlik-rehberi')}
@@ -266,20 +273,21 @@ export const TabHomePage: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
 
         {/* Large Interactive Search Box & Popular Tests */}
         <div className="space-y-4">
-          <div className="relative">
-            <Search className="w-5 h-5 text-cyan-700 absolute left-5 top-1/2 -translate-y-1/2" />
+          <div className="relative rounded-2xl shadow-md shadow-cyan-950/[0.05]">
+            <Search className="w-5 h-5 text-cyan-700 absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={heroSearch}
               onChange={(e) => setHeroSearch(e.target.value)}
+              aria-label="Tahlil adı veya kısaltması ara"
               placeholder="Elinizdeki tahlili arayın... (Örn: HbA1c, ALT, Kreatinin, LDL, TSH, D Vitamini, Ferritin, CRP)"
-              className="w-full pl-14 pr-24 py-4 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-600 focus:bg-white shadow-inner transition-all"
+              className="w-full pl-14 pr-24 py-4 min-h-[54px] rounded-2xl bg-slate-50/90 border-2 border-slate-200/90 text-sm sm:text-base text-slate-900 placeholder-slate-500 focus:outline-none focus:border-cyan-600 focus:bg-white transition-all"
             />
             {heroSearch && (
               <button
                 type="button"
                 onClick={() => setHeroSearch('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition-colors"
               >
                 Temizle
               </button>
@@ -288,8 +296,8 @@ export const TabHomePage: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
 
           {/* Popular Tests Row */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-slate-700 mr-1 flex items-center gap-1.5">
-              <FlaskConical className="w-3.5 h-3.5 text-cyan-600" />
+            <span className="text-xs font-bold text-slate-800 mr-1 flex items-center gap-1.5">
+              <FlaskConical className="w-3.5 h-3.5 text-cyan-700" />
               <span>Popüler Testler:</span>
             </span>
             {popularTests.map((test) => (
@@ -300,7 +308,7 @@ export const TabHomePage: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
                   e.preventDefault();
                   handleOpenTest(test.id);
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-sky-50 hover:bg-gradient-to-r hover:from-[#071529] hover:to-[#0e7490] hover:text-white text-sky-900 border border-sky-200/80 text-xs font-bold transition-all whitespace-nowrap shadow-2xs"
+                className="px-3.5 py-2 min-h-[38px] inline-flex items-center rounded-xl bg-sky-50/90 hover:bg-gradient-to-r hover:from-[#071529] hover:to-[#0e7490] hover:text-white text-sky-950 border border-sky-200/90 text-xs font-bold transition-all whitespace-nowrap shadow-2xs"
               >
                 {test.shortName}
               </a>
@@ -359,7 +367,7 @@ export const TabHomePage: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
 
         {/* Spacious Interactive Test Cards Grid (Main Body) */}
         {displayedTests.length > 0 ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {displayedTests.map((test) => (
               <a
                 key={test.id}
@@ -368,7 +376,7 @@ export const TabHomePage: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
                   e.preventDefault();
                   handleOpenTest(test.id);
                 }}
-                className="group rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200 hover:border-cyan-400 p-5 flex flex-col justify-between gap-4 transition-all hover:shadow-lg hover:shadow-cyan-900/5"
+                className="premium-spotlight-card group rounded-2xl p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
@@ -451,69 +459,69 @@ export const TabHomePage: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
       {/* CORE PRINCIPLES: DR. BEHÇET KEMAL SÖNMEZ'DEN TIBBİ REHBER */}
       <section className="lab-card rounded-3xl p-6 sm:p-10 space-y-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-sky-50 text-sky-900 border border-sky-200">
             <Beaker className="w-3.5 h-3.5 text-sky-700" />
             <span>Dr. Behçet Kemal Sönmez’den Tıbbi Rehber</span>
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
             Tahlil Sonucu Alan Herkesin Bilmesi Gereken Kurallar
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-700 mt-1">
             Laboratuvardan sonucunuz çıktığında lütfen şu temel ilkeleri aklınızda tutun:
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-2">
-            <div className="flex items-center gap-2.5 text-sky-800 font-bold text-sm">
-              <span className="w-6 h-6 rounded-lg bg-sky-100 text-sky-800 flex items-center justify-center text-xs font-mono">
-                1
+        <div className="grid md:grid-cols-2 gap-5">
+          <div className="premium-spotlight-card p-6 rounded-2xl space-y-2.5">
+            <div className="flex items-center gap-3 text-slate-900 font-bold text-sm sm:text-base">
+              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#07162b] to-[#0891b2] text-white flex items-center justify-center text-xs font-mono shrink-0 shadow-xs">
+                01
               </span>
               <span>Rakamlar Tek Başına Hastalık Değildir</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               Tıpta asıl olan kağıttaki sayı değil, hastanın bütünüdür. ALT enziminizin 48 çıkması
               karaciğerinizin iflas ettiği anlamına gelmez; bir gün önce yenilen ağır bir yemek veya
               alınan bir ağrı kesici de bunu yapabilir. Kesin yorumu muayene eden hekim yapar.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-2">
-            <div className="flex items-center gap-2.5 text-sky-800 font-bold text-sm">
-              <span className="w-6 h-6 rounded-lg bg-sky-100 text-sky-800 flex items-center justify-center text-xs font-mono">
-                2
+          <div className="premium-spotlight-card p-6 rounded-2xl space-y-2.5">
+            <div className="flex items-center gap-3 text-slate-900 font-bold text-sm sm:text-base">
+              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#07162b] to-[#0891b2] text-white flex items-center justify-center text-xs font-mono shrink-0 shadow-xs">
+                02
               </span>
               <span>Referans Aralıkları Laboratuvara Göre Değişir</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               Bir hastanede ferritin üst sınırı 150 iken diğerinde 200 olabilir. Kullanılan
               cihaz, reaktif markası ve ölçüm yöntemi farklılık gösterebildiği için sonuçlarınızı
               daima kendi raporunuzdaki referans aralığıyla karşılaştırın.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-2">
-            <div className="flex items-center gap-2.5 text-sky-800 font-bold text-sm">
-              <span className="w-6 h-6 rounded-lg bg-sky-100 text-sky-800 flex items-center justify-center text-xs font-mono">
-                3
+          <div className="premium-spotlight-card p-6 rounded-2xl space-y-2.5">
+            <div className="flex items-center gap-3 text-slate-900 font-bold text-sm sm:text-base">
+              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#07162b] to-[#0891b2] text-white flex items-center justify-center text-xs font-mono shrink-0 shadow-xs">
+                03
               </span>
               <span>Kullandığınız Her Şeyi Doktorunuza Söyleyin</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               Düzenli içtiğiniz vitaminler, biyotin (saç vitamini), bitkisel çaylar veya sporcu
               takviyeleri laboratuvar kitlerini etkileyerek özellikle tiroid gibi hormon
               değerlerini olduğundan yüksek ya da düşük gösterebilir.
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/90 space-y-2">
-            <div className="flex items-center gap-2.5 text-sky-800 font-bold text-sm">
-              <span className="w-6 h-6 rounded-lg bg-sky-100 text-sky-800 flex items-center justify-center text-xs font-mono">
-                4
+          <div className="premium-spotlight-card p-6 rounded-2xl space-y-2.5">
+            <div className="flex items-center gap-3 text-slate-900 font-bold text-sm sm:text-base">
+              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#07162b] to-[#0891b2] text-white flex items-center justify-center text-xs font-mono shrink-0 shadow-xs">
+                04
               </span>
               <span>Eski Tahlillerinizi Saklayın (Trend Takibi)</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               Tıbbi biyokimyada en kıymetli veri zaman içindeki değişimdir (Delta Check). Kreatinin
               değerinizin hep 0.8 iken birden 1.3’e çıkması, yıllardır 1.2 civarında olan birine
               göre daha dikkatli incelenir.
@@ -521,6 +529,123 @@ export const TabHomePage: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
           </div>
         </div>
       </section>
+
+      {/* CLINICAL TOOLS & ADVANCED MODULES DIRECTORY */}
+      {onNavigate && (
+        <section className="lab-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-4">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-cyan-50 text-cyan-800 border border-cyan-200">
+                Profesyonel Klinik Biyokimya Araçları
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+                Klinik Lab, Kalite Kontrol ve İleri Modüller
+              </h2>
+            </div>
+            <span className="text-xs text-slate-500">
+              Hastalar, klinisyenler ve laboratuvar uzmanları için 7 etkileşimli stüdyo
+            </span>
+          </div>
+
+          {/* Luxury Specialist Hub Feature Banner */}
+          <a
+            href={buildTabUrl('uzman-hub')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('uzman-hub');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="luxury-hub-surface block rounded-2xl p-5 sm:p-6 text-white group"
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#d4af6a]">
+                  <Award className="w-4 h-4 text-[#d4af6a]" />
+                  <span>Klinik Biyokimya Uzmanları &amp; Laboratuvar Hekimleri</span>
+                </div>
+                <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                  Klinik Biyokimya Uzman Hub’ı{' '}
+                  <span className="luxury-accent-text font-semibold">· Tek Noktadan Yönetim</span>
+                </h3>
+                <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
+                  Analitik kalite güvencesi (Westgard / Six Sigma / MU), pre-analitik HIL &amp; biyotin
+                  interferans protokolleri, RCV biyolojik varyasyon kararları ve onay masası
+                  kontrol listeleri için özel hazırlanmış uzman merkezi.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#d4af6a]/15 border border-[#d4af6a]/45 text-[#f3dfb0] group-hover:bg-[#d4af6a] group-hover:text-slate-950 text-xs font-extrabold transition-colors shrink-0 self-start md:self-center">
+                <span>Uzman Hub’ını Aç</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </div>
+          </a>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            {[
+              {
+                tab: 'interferans-atlasi' as ActiveTab,
+                title: 'İnterferans & HIL Atlası',
+                desc: 'Hemoliz, ikter, lipemi, biyotin ve EDTA bulaşının yalancı etkileri',
+                icon: <Droplets className="w-4 h-4 text-rose-600" />,
+              },
+              {
+                tab: 'perde-arkasi' as ActiveTab,
+                title: 'Kalite Kontrol (QC) Stüdyosu',
+                desc: 'Çok seviyeli Levey–Jennings, Westgard kuralları, Sigma & MU',
+                icon: <Cpu className="w-4 h-4 text-cyan-700" />,
+              },
+              {
+                tab: 'neden-degisti' as ActiveTab,
+                title: 'Sonuç Değişim & RCV Gezgini',
+                desc: 'İki seri ölçümün CVa/CVi biyolojik varyasyon anlamlılığı',
+                icon: <Sliders className="w-4 h-4 text-emerald-600" />,
+              },
+              {
+                tab: 'hesaplayicilar' as ActiveTab,
+                title: 'Klinik Hesaplayıcılar (8)',
+                desc: '2021 CKD-EPI eGFR, Düzeltilmiş Ca, Anyon Açığı, Osmolalite, TSAT',
+                icon: <Calculator className="w-4 h-4 text-sky-700" />,
+              },
+              {
+                tab: 'ilac-duzeyi' as ActiveTab,
+                title: 'Terapötik İlaç Düzeyi (TDM)',
+                desc: 'Lityum, Valproat, Digoksin & Takrolimus örnekleme zamanı',
+                icon: <Pill className="w-4 h-4 text-indigo-600" />,
+              },
+              {
+                tab: 'test-secimi' as ActiveTab,
+                title: 'Klinik Test Seçim Rehberi',
+                desc: '10 klinik durumda tarama, doğrulama ve kırmızı bayraklar',
+                icon: <ClipboardCheck className="w-4 h-4 text-emerald-700" />,
+              },
+              {
+                tab: 'referans-lab' as ActiveTab,
+                title: 'Referans Aralığı Labı',
+                desc: 'Yaş/cinsiyet bölmeleri, yöntem farkları ve SI birim çevirici',
+                icon: <Beaker className="w-4 h-4 text-cyan-700" />,
+              },
+            ].map((mod) => (
+              <a
+                key={mod.tab}
+                href={buildTabUrl(mod.tab)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(mod.tab);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="premium-spotlight-card p-4 rounded-2xl space-y-2 group"
+              >
+                <div className="flex items-center justify-between">
+                  {mod.icon}
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-700 group-hover:translate-x-0.5 transition-all" />
+                </div>
+                <div className="font-extrabold text-slate-900">{mod.title}</div>
+                <p className="text-[11px] text-slate-600 leading-snug">{mod.desc}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 };

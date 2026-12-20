@@ -21,6 +21,9 @@ export const TAB_SEO_MAP: Record<ActiveTab, TabSeoConfig> = {
       'dr behçet kemal sönmez',
       'hızlı tahlil rehberi',
       'kan tahlili rehberi',
+      'e-nabız tahlil sonuçları anlama',
+      'tahlil sonucu nasıl yorumlanır',
+      'kan tahlili kırmızı değer ne demek',
       'ldl nedir ne işe yarar',
       'alt sgpt nedir',
       'hba1c nedir',
@@ -28,6 +31,7 @@ export const TAB_SEO_MAP: Record<ActiveTab, TabSeoConfig> = {
       'ferritin nedir',
       'kreatinin nedir',
       'crp nedir',
+      'd vitamini kaç olmalı',
     ],
     faqs: [
       {
@@ -87,6 +91,8 @@ export const TAB_SEO_MAP: Record<ActiveTab, TabSeoConfig> = {
       'kan tahlili isimleri ve anlamları',
       'kan tahlili kısaltmaları',
       'biyokimya testleri listesi',
+      'e-nabız tahlil değerleri anlamları',
+      'yüksek çıkan kan değerleri ne anlama gelir',
       'ldl nedir ne işe yarar',
       'alt nedir yüksekliği',
       'ast nedir yüksekliği',
@@ -97,6 +103,7 @@ export const TAB_SEO_MAP: Record<ActiveTab, TabSeoConfig> = {
       'crp nedir yüksekliği',
       'd vitamini referans aralığı',
       'referans aralığı nedir',
+      'hemogram ve biyokimya farkı',
     ],
     faqs: [
       {
@@ -251,9 +258,9 @@ export const TAB_SEO_MAP: Record<ActiveTab, TabSeoConfig> = {
   'perde-arkasi': {
     id: 'perde-arkasi',
     label: 'Laboratuvarın Perde Arkası',
-    title: 'Laboratuvarın Perde Arkası — Westgard, Kalite Kontrol | SonmezBiyokimya',
+    title: 'Laboratuvarın Perde Arkası — QC Stüdyosu, Westgard | SonmezBiyokimya',
     description:
-      'Kan tahlili laboratuvarda hangi aşamalardan geçer? İç kalite kontrol, dış kalite değerlendirmesi, Westgard kuralları, Levey-Jennings grafiği ve delta check.',
+      'Çok seviyeli Levey-Jennings, Westgard kuralları, Sigma metriği, ölçüm belirsizliği, EQA/PT, Delta Check ve kritik değer bildirimi süreçleri.',
     keywords: [
       'laboratuvarın perde arkası',
       'westgard kuralları nedir',
@@ -262,13 +269,145 @@ export const TAB_SEO_MAP: Record<ActiveTab, TabSeoConfig> = {
       'dış kalite değerlendirmesi',
       'delta check nedir',
       'kritik değer bildirimi',
-      'analitik interferans',
-      'kalibrasyon ve referans materyal',
+      'sigma metriği',
+      'ölçüm belirsizliği iso 15189',
     ],
     faqs: [
       {
         q: 'Klinik laboratuvarlarda sonuç doğruluğu nasıl denetlenir?',
         a: 'Cihazlar her gün kalibrasyon ve iç kalite kontrol serumlarıyla test edilip Westgard kuralları ve Levey-Jennings grafikleriyle izlenir; ayrıca uluslararası dış kalite programlarına ve hasta geçmişiyle karşılaştıran Delta Check sistemine tabi tutulur.',
+      },
+    ],
+  },
+  'interferans-atlasi': {
+    id: 'interferans-atlasi',
+    label: 'İnterferans & Numune Kalitesi',
+    title: 'Laboratuvar İnterferans Atlası (Hemoliz, İkter, Lipemi, Biyotin) | SonmezBiyokimya',
+    description:
+      'Hemoliz, ikter, lipemi (HIL), biyotin, EDTA bulaşı, soğuk zincir ve heterofil antikorların hangi kan tahlillerini yalancı yükselttiğini veya düşürdüğünü inceleyin.',
+    keywords: [
+      'hemoliz kan tahlilini nasıl etkiler',
+      'lipemi interferansı',
+      'ikterik serum nedir',
+      'biyotin tiroid testi etkileşimi',
+      'edta bulaşı kalsiyum potasyum',
+      'analitik interferans atlası',
+      'psödohiperkalemi psödohiponatremi',
+    ],
+    faqs: [
+      {
+        q: 'Hemolizli numunede neden en sık Potasyum ve AST/LDH yükselir?',
+        a: 'Alyuvarların içindeki potasyum, LDH ve AST konsantrasyonu seruma göre çok daha yüksektir; hücrelerin parçalanması bu analitlerin seruma dökülmesine ve yalancı yüksek ölçüme neden olur.',
+      },
+    ],
+  },
+  hesaplayicilar: {
+    id: 'hesaplayicilar',
+    label: 'Klinik Biyokimya Hesaplayıcıları',
+    title: 'Klinik Biyokimya Hesaplayıcıları (eGFR 2021, Düzeltilmiş Kalsiyum, Anyon Açığı) | SonmezBiyokimya',
+    description:
+      'Albümin düzeltilmiş kalsiyum, Figge anyon açığı, serum osmolalitesi, 2021 CKD-EPI eGFR (kreatinin & sistatin C), TSAT, Non-HDL kolesterol ve HOMA-IR araçları.',
+    keywords: [
+      'düzeltilmiş kalsiyum hesaplama',
+      'anyon açığı hesaplama figge',
+      'serum osmolalite hesaplama',
+      'ckd epi 2021 egfr hesaplama',
+      'sistatin c egfr',
+      'transferrin satürasyonu tsat hesaplama',
+      'non hdl kolesterol hesaplama',
+      'homa ir hesaplama',
+    ],
+    faqs: [
+      {
+        q: 'Albümin düzeltilmiş kalsiyum ne zaman yetersiz kalır?',
+        a: 'Asit-baz bozukluklarında, yoğun bakım hastalarında veya ağır lipemide Payne düzeltmesi yanılabilir; bu durumlarda doğrudan İyonize Kalsiyum ölçülmelidir.',
+      },
+    ],
+  },
+  'ilac-duzeyi': {
+    id: 'ilac-duzeyi',
+    label: 'Terapötik İlaç Düzeyi (TDM)',
+    title: 'Terapötik İlaç Düzeyi İzlemi (Lityum, Valproat, Digoksin, Takrolimus) | SonmezBiyokimya',
+    description:
+      'Lityum, valproik asit, digoksin ve takrolimus kan düzeyi testlerinde doğru örnekleme zamanı, tüp seçimi, dağılım fazı hataları ve SI birim dönüşümleri.',
+    keywords: [
+      'lityum kan düzeyi ne zaman alınır',
+      'digoksin 6 saat kuralı',
+      'takrolimus edta tam kan',
+      'valproik asit serbest total',
+      'terapötik ilaç düzeyi izlemi tdm',
+    ],
+    faqs: [
+      {
+        q: 'Digoksin kan testi ilaç alındıktan hemen sonra neden alınmamalıdır?',
+        a: 'Digoksin kandan kalp dokusuna yaklaşık 6 saatte dağılır; son dozdan en az 6–8 saat geçmeden alınan kan yalancı yüksek toksik düzey gösterebilir.',
+      },
+    ],
+  },
+  'test-secimi': {
+    id: 'test-secimi',
+    label: 'Klinik Test Seçim Rehberi',
+    title: 'Klinik Akış & Test Seçim Rehberi (10 Senaryo) | SonmezBiyokimya',
+    description:
+      'Demir eksikliği, diyabet, karaciğer, böbrek, tiroid, kalsiyum/PTH, dislipidemi ve kardiyak yakınmalarda ilk basamak tarama ve doğrulama testleri.',
+    keywords: [
+      'hangi durumda hangi tahlil istenir',
+      'demir eksikliği tahlilleri ferritin crp',
+      'tiroid testi tsh st4',
+      'böbrek taraması egfr uacr',
+      'karaciğer enzimleri alt ast alp ggt',
+    ],
+    faqs: [
+      {
+        q: 'Tarama testi ile doğrulama testi arasındaki fark nedir?',
+        a: 'Tarama testleri riski veya erken bozukluğu yüksek duyarlılıkla yakalamayı amaçlar; doğrulama testleri ise şüpheli sonucu özgül yöntemlerle teyit etmek için ikinci adımda istenir.',
+      },
+    ],
+  },
+  'referans-lab': {
+    id: 'referans-lab',
+    label: 'Referans Aralığı Labı',
+    title: 'Referans Aralığı, Karar Limiti ve Yöntem Laboratuvarı | SonmezBiyokimya',
+    description:
+      'Popülasyon referans aralığı ile klinik karar limiti arasındaki fark, yaş/cinsiyet/gebelik bölmeleri, analizör farkları ve SI birim çevirici.',
+    keywords: [
+      'referans aralığı ile karar limiti farkı',
+      'gebelikte tsh referans aralığı',
+      'jaffe enzimatik kreatinin farkı',
+      'kan tahlili birim çevirici mg dl mmol l',
+      'clsi ep28 referans aralığı',
+    ],
+    faqs: [
+      {
+        q: 'Laboratuvar referans aralığı dışındaki her sonuç hastalık mıdır?',
+        a: 'Referans aralığı sağlıklı bireylerin orta %95’ini kapsadığı için %5 sağlıklı birey sınırların hafif dışında ölçülebilir; tanı koymada ise kılavuz karar limitleri ve klinik bulgular esas alınır.',
+      },
+    ],
+  },
+  'uzman-hub': {
+    id: 'uzman-hub',
+    label: 'Klinik Biyokimya Uzman Hub’ı',
+    title: 'Klinik Biyokimya Uzman Hub’ı — Westgard, RCV, HIL, TDM & Hesaplayıcılar | SonmezBiyokimya',
+    description:
+      'Klinik biyokimya uzmanları ve hekimler için tek merkez: çok seviyeli Levey-Jennings, Westgard & Sigma, HIL interferans atlası, EFLM RCV, 2021 CKD-EPI, TDM ve CLSI EP28 araçları.',
+    keywords: [
+      'klinik biyokimya uzmanı araçları',
+      'klinik biyokimya uzman hub',
+      'westgard sigma metriği hesaplama',
+      'levey jennings kalite kontrol stüdyosu',
+      'biyolojik varyasyon rcv hesaplama',
+      'eflm rcv log normal',
+      'hil interferans atlası hemoliz ikter lipemi',
+      'terapötik ilaç düzeyi izlemi tdm',
+      'clsi ep28 referans aralığı doğrulama',
+      'figge anyon açığı düzeltilmiş kalsiyum',
+      'kdigo 2024 ckd epi 2021 sistatin c',
+      'otoanalizör sonuç onay protokolü',
+    ],
+    faqs: [
+      {
+        q: 'Klinik Biyokimya Uzman Hub’ı hangi profesyonel araçları içerir?',
+        a: 'Çok seviyeli IQC ve Sigma stüdyosu, 17 maddelik analitik interferans atlası, EFLM tabanlı simetrik/log-normal RCV analizörü, 8 deterministik klinik hesaplayıcı, TDM örnekleme penceresi rehberi, 10 klinik test seçim algoritması ve CLSI EP28 referans aralığı laboratuvarını tek çatı altında toplar.',
       },
     ],
   },
@@ -425,14 +564,20 @@ export function getTestSearchKeywords(test: LabTestInfo): string[] {
     `${shortClean} ne işe yarar`,
     `${shortClean} testi`,
     `${shortClean} tahlili`,
+    `${shortClean} tahlili sonucu`,
+    `${shortClean} kaç olmalı`,
     `${shortClean} yüksekliği`,
+    `${shortClean} yüksekliği belirtileri`,
     `${shortClean} düşüklüğü`,
+    `${shortClean} düşüklüğü belirtileri`,
     `${shortClean} neden yükselir`,
     `${shortClean} neden düşer`,
     `${shortClean} normal değeri`,
     `${shortClean} referans aralığı`,
+    `e-nabız ${shortClean}`,
     `${nameClean} nedir`,
     `${nameClean} ne işe yarar`,
+    `${nameClean} normal değerleri`,
     test.fastingRequired ? `${shortClean} aç karnına mı yapılır` : `${shortClean} açlık gerekir mi`,
     test.analyteType,
   ];
@@ -494,14 +639,163 @@ export function getTestSeoData(test: LabTestInfo) {
 
 export function buildTabUrl(tab: ActiveTab, testId?: string): string {
   if (tab === 'ana-sayfa') {
-    return './';
+    return '/';
+  }
+  if (tab === 'tahlil-rehberi' && testId) {
+    return `/tahlil/${testId}/`;
+  }
+  return `/bolum/${tab}/`;
+}
+
+export function buildLegacyTabUrl(tab: ActiveTab, testId?: string): string {
+  if (tab === 'ana-sayfa') {
+    return '/';
   }
   const params = new URLSearchParams();
   params.set('sekme', tab);
   if (tab === 'tahlil-rehberi' && testId) {
     params.set('test', testId);
   }
-  return `?${params.toString()}`;
+  return `/?${params.toString()}`;
+}
+
+export interface ResolvedRouteState {
+  tab: ActiveTab;
+  testId: string;
+  searchQuery: string;
+  isUnknownRoute: boolean;
+  routeMode: 'clean' | 'legacy';
+}
+
+export function resolveRouteFromLocation(
+  pathname: string,
+  search: string,
+  validTestIds: Set<string>
+): ResolvedRouteState {
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  const params = new URLSearchParams(search);
+  const sekmeParam = params.get('sekme');
+  const testParam = params.get('test');
+  const queryParam = params.get('q') || '';
+
+  // 1. Clean test route: /tahlil/:id
+  if (cleanPath.startsWith('/tahlil/')) {
+    const id = cleanPath.slice('/tahlil/'.length).split('/')[0];
+    if (id && validTestIds.has(id)) {
+      return {
+        tab: 'tahlil-rehberi',
+        testId: id,
+        searchQuery: queryParam,
+        isUnknownRoute: false,
+        routeMode: 'clean',
+      };
+    }
+    return {
+      tab: 'ana-sayfa',
+      testId: 'alt',
+      searchQuery: '',
+      isUnknownRoute: true,
+      routeMode: 'clean',
+    };
+  }
+
+  // 2. Clean section route: /bolum/:tab
+  if (cleanPath.startsWith('/bolum/')) {
+    const tabSlug = cleanPath.slice('/bolum/'.length).split('/')[0];
+    if (tabSlug && tabSlug in TAB_SEO_MAP) {
+      return {
+        tab: tabSlug as ActiveTab,
+        testId: testParam && validTestIds.has(testParam) ? testParam : 'alt',
+        searchQuery: queryParam,
+        isUnknownRoute: false,
+        routeMode: 'clean',
+      };
+    }
+    return {
+      tab: 'ana-sayfa',
+      testId: 'alt',
+      searchQuery: '',
+      isUnknownRoute: true,
+      routeMode: 'clean',
+    };
+  }
+
+  // 3. Unknown top-level path
+  if (cleanPath !== '/' && cleanPath !== '/index.html') {
+    return {
+      tab: 'ana-sayfa',
+      testId: 'alt',
+      searchQuery: '',
+      isUnknownRoute: true,
+      routeMode: 'clean',
+    };
+  }
+
+  // 4. Legacy query parameters: ?sekme=...&test=...&q=...
+  if (sekmeParam !== null) {
+    if (!(sekmeParam in TAB_SEO_MAP)) {
+      return {
+        tab: 'ana-sayfa',
+        testId: 'alt',
+        searchQuery: '',
+        isUnknownRoute: true,
+        routeMode: 'legacy',
+      };
+    }
+    if (sekmeParam === 'tahlil-rehberi' && testParam !== null && !validTestIds.has(testParam)) {
+      return {
+        tab: 'tahlil-rehberi',
+        testId: 'alt',
+        searchQuery: '',
+        isUnknownRoute: true,
+        routeMode: 'legacy',
+      };
+    }
+    return {
+      tab: sekmeParam as ActiveTab,
+      testId: testParam && validTestIds.has(testParam) ? testParam : 'alt',
+      searchQuery: queryParam,
+      isUnknownRoute: false,
+      routeMode: 'legacy',
+    };
+  }
+
+  if (testParam !== null) {
+    if (!validTestIds.has(testParam)) {
+      return {
+        tab: 'tahlil-rehberi',
+        testId: 'alt',
+        searchQuery: '',
+        isUnknownRoute: true,
+        routeMode: 'legacy',
+      };
+    }
+    return {
+      tab: 'tahlil-rehberi',
+      testId: testParam,
+      searchQuery: queryParam,
+      isUnknownRoute: false,
+      routeMode: 'legacy',
+    };
+  }
+
+  if (queryParam) {
+    return {
+      tab: 'tahlil-rehberi',
+      testId: 'alt',
+      searchQuery: queryParam,
+      isUnknownRoute: false,
+      routeMode: 'legacy',
+    };
+  }
+
+  return {
+    tab: 'ana-sayfa',
+    testId: 'alt',
+    searchQuery: '',
+    isUnknownRoute: false,
+    routeMode: 'clean',
+  };
 }
 
 function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
@@ -524,8 +818,29 @@ function upsertCanonical(href: string) {
   link.setAttribute('href', href);
 }
 
-export function applyDocumentSeo(activeTab: ActiveTab, activeTest?: LabTestInfo | null) {
+export function applyDocumentSeo(
+  activeTab: ActiveTab,
+  activeTest?: LabTestInfo | null,
+  options?: { isUnknownRoute?: boolean; preserveLegacyCanonical?: boolean; currentSearch?: string }
+) {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
+
+  const baseOrigin = 'https://drkemalsonmez.com';
+
+  if (options?.isUnknownRoute) {
+    const title = 'Sayfa Bulunamadı (404) | SonmezBiyokimya';
+    const description =
+      'Aradığınız sayfa veya test bulunamadı. SonmezBiyokimya 86 testlik tahlil rehberine dönebilirsiniz.';
+    document.title = title;
+    upsertMeta('name', 'robots', 'noindex, follow');
+    upsertMeta('name', 'description', description);
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', description);
+    upsertCanonical(`${baseOrigin}/`);
+    return;
+  }
+
+  upsertMeta('name', 'robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
 
   const tabSeo = TAB_SEO_MAP[activeTab] || TAB_SEO_MAP['ne-yapar'];
   const isSpecificTest = activeTab === 'tahlil-rehberi' && Boolean(activeTest);
@@ -536,9 +851,11 @@ export function applyDocumentSeo(activeTab: ActiveTab, activeTest?: LabTestInfo 
   const keywords = testSeo ? testSeo.keywords : tabSeo.keywords;
   const faqs = testSeo ? testSeo.faqs : tabSeo.faqs;
 
-  const baseOrigin = 'https://drkemalsonmez.com/';
-  const relativeQuery = buildTabUrl(activeTab, isSpecificTest && activeTest ? activeTest.id : undefined);
-  const canonicalUrl = relativeQuery === './' ? baseOrigin : `${baseOrigin}${relativeQuery}`;
+  const cleanRel = buildTabUrl(activeTab, isSpecificTest && activeTest ? activeTest.id : undefined);
+  const canonicalUrl =
+    options?.preserveLegacyCanonical && options.currentSearch?.includes('sekme=')
+      ? `${baseOrigin}/${options.currentSearch}`
+      : `${baseOrigin}${cleanRel}`;
 
   document.title = title;
   upsertMeta('name', 'description', description);
@@ -550,7 +867,6 @@ export function applyDocumentSeo(activeTab: ActiveTab, activeTest?: LabTestInfo 
   upsertMeta('name', 'twitter:description', description);
   upsertCanonical(canonicalUrl);
 
-  // Build structured JSON-LD graph
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'MedicalWebPage',
@@ -569,15 +885,16 @@ export function applyDocumentSeo(activeTab: ActiveTab, activeTest?: LabTestInfo 
         '@type': 'Organization',
         name: 'SonmezBiyokimya',
       },
-      about: isSpecificTest && activeTest
-        ? {
-            '@type': 'MedicalTest',
-            name: activeTest.name,
-            alternateName: activeTest.shortName,
-            description: `${activeTest.description} ${activeTest.clinicalSignificance}`,
-            usesDevice: activeTest.tubeType,
-          }
-        : undefined,
+      about:
+        isSpecificTest && activeTest
+          ? {
+              '@type': 'MedicalTest',
+              name: activeTest.name,
+              alternateName: activeTest.shortName,
+              description: `${activeTest.description} ${activeTest.clinicalSignificance}`,
+              usesDevice: activeTest.tubeType,
+            }
+          : undefined,
     },
     {
       '@type': 'BreadcrumbList',
@@ -586,7 +903,7 @@ export function applyDocumentSeo(activeTab: ActiveTab, activeTest?: LabTestInfo 
           '@type': 'ListItem',
           position: 1,
           name: 'Ana Sayfa — SonmezBiyokimya',
-          item: baseOrigin,
+          item: `${baseOrigin}/`,
         },
         ...(activeTab !== 'ana-sayfa'
           ? [
@@ -594,7 +911,7 @@ export function applyDocumentSeo(activeTab: ActiveTab, activeTest?: LabTestInfo 
                 '@type': 'ListItem',
                 position: 2,
                 name: tabSeo.label,
-                item: `${baseOrigin}?sekme=${activeTab}`,
+                item: `${baseOrigin}${buildTabUrl(activeTab)}`,
               },
             ]
           : []),

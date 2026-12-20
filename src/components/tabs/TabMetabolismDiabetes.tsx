@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { calculateHomaIr } from '../../utils/labCalculations';
 import {
   Activity,
   AlertCircle,
@@ -27,28 +28,28 @@ export const TabMetabolismDiabetes: React.FC = () => {
   const [totalChol, setTotalChol] = useState<number>(195);
   const [hdlChol, setHdlChol] = useState<number>(50);
 
-  // Calculate HOMA-IR = (Glucose * Insulin) / 405
-  const homaIndex = Number(((fastingGlucose * fastingInsulin) / 405).toFixed(2));
+  // Reuse shared HOMA-IR engine = (Glucose * Insulin) / 405
+  const homaIndex = calculateHomaIr(fastingGlucose, fastingInsulin) ?? 0;
 
-  // Determine HOMA-IR Status
+  // Determine HOMA-IR contextual educational interpretation (NOT a universal diagnostic threshold)
   const getHomaStatus = (val: number) => {
-    if (val < 2.5) {
+    if (val < 2.0) {
       return {
-        label: 'Normal İnsülin Duyarlılığı',
+        label: 'Düşük HOMA-IR Düzeyi (Klinik Bağlamda Yorumlanır)',
         color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
-        desc: 'Hücreleriniz insüline son derece duyarlı. Pankreasınız aşırı yorulmadan kan şekerini dengede tutuyor.',
+        desc: 'Hesaplanan değer görece düşüktür; ancak HOMA-IR için evrensel tek bir tanı eşiği yoktur. İnsülin ölçüm kiti ve klinik öykü birlikte değerlendirilmelidir.',
       };
-    } else if (val <= 3.5) {
+    } else if (val <= 2.9) {
       return {
-        label: 'Sınırda / Hafif İnsülin Direnci',
+        label: 'Ara / Gri Bölge (Yöntem ve Popülasyona Bağlı)',
         color: 'text-amber-700 bg-amber-50 border-amber-200',
-        desc: 'Hücreleriniz insüline hafif direnç göstermeye başlamış. Beslenme düzeni ve yürüyüş ile geri döndürülebilir evre.',
+        desc: 'Literatürde 2.0–3.0 bandı etnik köken, yaş, BKİ ve kullanılan insülin yöntemine göre değişkenlik gösterir; tek başına tanı koymaz.',
       };
     } else {
       return {
-        label: 'Belirgin İnsülin Direnci',
+        label: 'Yüksek İnsülin Direnci Olasılığı',
         color: 'text-rose-700 bg-rose-50 border-rose-200',
-        desc: 'Hücre kapıları kilitli. Pankreas aşırı insülin salgılıyor. Karaciğer yağlanması ve pre-diyabet riski yüksek.',
+        desc: 'Yüksek değerler azalmış insülin duyarlılığını düşündürebilir; ancak dışarıdan insülin kullanımı, açlık uyumsuzluğu ve kit farkları sonucu etkiler.',
       };
     }
   };
@@ -86,11 +87,11 @@ export const TabMetabolismDiabetes: React.FC = () => {
           <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-slate-300">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-cyan-400" />
-              <span>10-12 Saat Açlık Şartı</span>
+              <span>Açlık Glukoz/İnsülin için 8-12 Saat; Lipidlerde Çoğunlukla Açlık Şart Değil</span>
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-cyan-400" />
-              <span>Bilimsel HOMA-IR ve HbA1c Analitiği</span>
+              <span>HbA1c Açlık Gerektirmez (Ortalama Glisemi)</span>
             </div>
           </div>
         </div>
@@ -175,7 +176,7 @@ export const TabMetabolismDiabetes: React.FC = () => {
                   onChange={(e) => setFastingInsulin(Math.max(1, Number(e.target.value)))}
                   className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-teal-500"
                 />
-                <span className="text-[10px] text-slate-400">İdeal: &lt; 10</span>
+                <span className="text-[10px] text-slate-400">Örnek Referans (kite bağlı): 2.6 - 24.9</span>
               </div>
             </div>
 
@@ -188,6 +189,9 @@ export const TabMetabolismDiabetes: React.FC = () => {
               <div className="font-bold text-xs mt-1">{homaStatus.label}</div>
               <p className="text-[11px] mt-1 leading-relaxed opacity-90">{homaStatus.desc}</p>
             </div>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
+              <strong>Sınırlılık:</strong> 2.5 veya 3.0 gibi eşikler evrensel olarak doğrulanmış tanı sınırları değildir. Dışarıdan insülin kullananlarda ve hemolizli numunelerde formül geçersizdir.
+            </p>
           </div>
         </div>
       </section>

@@ -46,8 +46,8 @@ const PREPARATION_TOPICS: PrepItem[] = [
     icon: <Clock className="w-5 h-5 text-cyan-600" />,
     badge: 'En Temel Kural',
     criticalRule: 'Testten önceki gece saat 22:00’den sonra hiçbir şey yemeyiniz. Ancak sabah bir bardak sade su içmek serbesttir ve damarlarınızın dolgunlaşarak kanın kolay alınmasını sağlar.',
-    scientificReason: 'Yemek sonrası kanda emilen glukoz, amino asitler ve şilomikronlar (yağ damlacıkları) serumu bulanıklaştırır ve metabolik referansları geçersiz kılar. 16 saatten uzun açlık ise serbest yağ asitlerini, ketonları ve safra bilirubinini yapay olarak artırır.',
-    affectedParameters: ['Açlık Glukozu', 'Trigliserid', 'Kolesterol Paneli', 'İnsülin', 'Bilirubin', 'Demir'],
+    scientificReason: 'Yemek sonrası kanda emilen glukoz ve şilomikronlar glisemik ve yüksek trigliserid ölçümlerini etkiler. Ancak EAS/EFLM 2016 uzlaşısına göre rutin kolesterol taramalarında çoğu zaman açlık şart değildir; buna karşın açlık glukozu, insülin, HOMA-IR, serum demiri ve belirgin trigliserid yüksekliği takibinde 8-12 saat açlık önerilir. 16 saatten uzun açlık ise bilirubini ve ketonları yapay artırabilir.',
+    affectedParameters: ['Açlık Glukozu', 'İnsülin & HOMA-IR', 'Açlık Trigliseridi', 'Serum Demiri', 'Fosfor'],
   },
   {
     id: 'kahve-cay',

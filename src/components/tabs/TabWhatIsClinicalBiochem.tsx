@@ -1,6 +1,9 @@
-import React, { useMemo, useState } from 'react';
-import { MolecularViewer3D } from '../MolecularViewer3D';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
 import { LabWorkflowVisualizer } from '../LabWorkflowVisualizer';
+
+const MolecularViewer3D = lazy(() =>
+  import('../MolecularViewer3D').then((m) => ({ default: m.MolecularViewer3D }))
+);
 import { LAB_REFERENCE_CATALOG } from '../../data/labReferenceData';
 import { ActiveTab } from '../../types';
 import { buildTabUrl, getTestSearchKeywords } from '../../utils/seo';
@@ -206,7 +209,7 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
             <div className="grid grid-cols-2 gap-2.5 text-xs">
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-cyan-600 shrink-0" />
-                <span className="font-semibold text-slate-700">%100 Kanıta Dayalı</span>
+                <span className="font-semibold text-slate-700">Kanıta Dayalı Kılavuzlar</span>
               </div>
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2">
                 <Award className="w-4 h-4 text-cyan-600 shrink-0" />
@@ -393,7 +396,17 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
           </p>
         </div>
 
-        <MolecularViewer3D />
+            <div className="space-y-4">
+              <Suspense
+                fallback={
+                  <div className="h-[360px] rounded-2xl bg-slate-900/90 text-slate-300 flex items-center justify-center text-xs">
+                    3B Eğitimsel Molekül Modeli yükleniyor...
+                  </div>
+                }
+              >
+                <MolecularViewer3D />
+              </Suspense>
+            </div>
       </section>
 
       {/* Interactive Testing Process */}
@@ -417,7 +430,7 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
             <div className="flex items-start gap-2.5 bg-white p-4 rounded-2xl border border-slate-200">
               <CheckCircle className="w-4 h-4 text-cyan-600 shrink-0 mt-0.5" />
               <span>
-                <strong>Kalite Kontrol Yönetimi:</strong> Cihazların uluslararası standartlarda (Westgard kuralları, Levey-Jennings grafikleri) hata payı olmaksızın çalıştığını garanti eder.
+                <strong>Kalite Kontrol Yönetimi:</strong> Cihazların iç ve dış kalite kontrol (Westgard kuralları, Levey-Jennings grafikleri) ile izin verilen toplam hata (TEa) sınırları içinde çalışmasını denetler.
               </span>
             </div>
             <div className="flex items-start gap-2.5 bg-white p-4 rounded-2xl border border-slate-200">

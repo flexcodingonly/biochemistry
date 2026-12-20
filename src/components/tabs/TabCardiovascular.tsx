@@ -128,7 +128,7 @@ export const TabCardiovascular: React.FC = () => {
           <div className="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/10 space-y-2">
             <h4 className="font-bold text-rose-400 text-base">hs-Troponin (I veya T)</h4>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Kalbe %100 özgüldür. İskelet kası hasarında yükselmez. Kalp krizinin başlamasından 1-2 saat sonra kanda saptanabilir ve günlerce yüksek kalabilir.
+              Kalp kasına son derece özgüldür (özellikle cTnI; nadiren kronik iskelet miyopatisi veya böbrek yetmezliğinde bazal artışlar ve cTnT çapraz reaksiyonları görülebilir). Miyokard hasarından 1-3 saat sonra kanda saptanabilir ve günlerce yüksek kalabilir.
             </p>
             <div className="text-[11px] text-cyan-300 font-mono pt-1">
               Referans: &lt; 14 ng/L (99. persentil)

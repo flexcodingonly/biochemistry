@@ -48,7 +48,7 @@ export const TabVitaminsMinerals: React.FC = () => {
           </div>
 
           <div className="bg-amber-50 text-amber-900 px-4 py-2 rounded-2xl border border-amber-200 text-xs">
-            <strong>Hedef Aralığı:</strong> 30 - 60 ng/mL
+            <strong>Kılavuz Özeti:</strong> Evrensel tek bir optimal sınır yoktur (KEMİK sağlığı ≥ 20 ng/mL; klinik hedefler bireyseldir)
           </div>
         </div>
 
@@ -56,11 +56,11 @@ export const TabVitaminsMinerals: React.FC = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1.5">
             <span className="text-[11px] font-bold text-rose-700 uppercase tracking-wider block">
-              &lt; 20 ng/mL
+              &lt; 12 - 20 ng/mL
             </span>
-            <h4 className="font-bold text-rose-900 text-sm">Ciddi Eksiklik</h4>
+            <h4 className="font-bold text-rose-900 text-sm">Eksiklik / Yetersizlik Eşiği</h4>
             <p className="text-xs text-rose-800 leading-relaxed">
-              Kemik erimesi (osteomalazi/osteoporoz), kas krampları, sık enfeksiyon geçirme ve yorgunluk.
+              &lt;12 ng/mL ağır eksiklik (osteomalazi/raşitizm riski); &lt;20 ng/mL kemik sağlığı açısından genellikle yetersiz kabul edilen klinik eşiktir.
             </p>
           </div>
 
@@ -68,19 +68,19 @@ export const TabVitaminsMinerals: React.FC = () => {
             <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider block">
               20 - 30 ng/mL
             </span>
-            <h4 className="font-bold text-amber-900 text-sm">Yetersizlik</h4>
+            <h4 className="font-bold text-amber-900 text-sm">Bağlama Bağlı Bölge</h4>
             <p className="text-xs text-amber-800 leading-relaxed">
-              Suboptimal seviyedir; hafif kalsiyum emilim azlığı ve bağışıklık hassasiyeti oluşabilir.
+              NAM (IOM) sağlıklı genel toplumda ≥20 ng/mL’yi yeterli görürken; osteoporoz veya kırık riskinde hekim &gt;30 ng/mL hedefi seçebilir.
             </p>
           </div>
 
           <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
             <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">
-              30 - 60 ng/mL
+              30 - 50 ng/mL (Özel Klinik Hedef)
             </span>
-            <h4 className="font-bold text-emerald-900 text-sm">Optimal / İdeal Seviye</h4>
+            <h4 className="font-bold text-emerald-900 text-sm">Risk Gruplarına Özgü Aralık</h4>
             <p className="text-xs text-emerald-800 leading-relaxed">
-              Kalsiyum emiliminin ve hücresel bağışıklık fonksiyonunun en verimli çalıştığı sağlıklı aralık.
+              Tüm sağlıklı bireyler için evrensel bir üstünlük kanıtı yoktur; 2024 Endokrin Derneği kılavuzu klinik öyküye göre yorumlama önerir.
             </p>
           </div>
 
@@ -88,9 +88,9 @@ export const TabVitaminsMinerals: React.FC = () => {
             <span className="text-[11px] font-bold text-purple-700 uppercase tracking-wider block">
               &gt; 100 - 150 ng/mL
             </span>
-            <h4 className="font-bold text-purple-900 text-sm">Toksisite (Zehirlenme) Riski</h4>
+            <h4 className="font-bold text-purple-900 text-sm">Toksisite (Hiperkalsemi) Riski</h4>
             <p className="text-xs text-purple-800 leading-relaxed">
-              Kanda kalsiyumu tehlikeli fırlatarak böbrek taşlarına, aritmiye ve böbrek yetmezliğine yol açar!
+              Gereksiz yüksek doz takviye sonrası kalsiyum yükselmesine, böbrek taşlarına ve damar/böbrek kalsifikasyonuna yol açabilir.
             </p>
           </div>
         </div>
@@ -100,10 +100,10 @@ export const TabVitaminsMinerals: React.FC = () => {
           <AlertOctagon className="w-6 h-6 text-amber-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <strong className="text-amber-300 font-bold block">
-              Dr. Behçet Kemal Sönmez'den Kritik D Vitamini Uyarısı:
+              Klinik Biyokimya Notu — Yüksek Doz D Vitamini Kullanımı:
             </strong>
             <p className="text-slate-300 leading-relaxed">
-              D vitamini yağda eriyen bir vitamindir; fazla alındığında C vitamini gibi idrarla atılmaz, karaciğer ve yağ dokusunda birikir. Eczaneden rastgele yüksek dozlu (300.000 IU) ampuller alıp içmek acil servise böbrek kalsifikasyonu ve hiperkalsemi ile başvurulmasına neden olmaktadır. Önce tahlil yaptırınız, hekiminizin önerdiği günlük damla formunu kullanınız.
+              D vitamini yağda çözünen bir hormonel ön maddedir; kontrolsüz yüksek doz ampuller idrarla hemen atılmaz ve kanda kalsiyumu yükseltebilir. Laboratuvar referans aralığı kullanılan LC-MS/MS veya immünoassay yöntemine göre değişir; takviye kararı klinik belirtilerle birlikte hekimce verilmelidir.
             </p>
           </div>
         </div>
@@ -132,11 +132,11 @@ export const TabVitaminsMinerals: React.FC = () => {
           <div className="space-y-3 text-xs text-slate-700">
             <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
               <div className="flex items-center justify-between font-bold text-slate-900">
-                <span>Serum B12 Seviyesi</span>
-                <span className="font-mono text-cyan-700">200 - 900 pg/mL</span>
+                <span>Serum B12 (Örnek Laboratuvar Referansı)</span>
+                <span className="font-mono text-cyan-700">~200 - 900 pg/mL</span>
               </div>
               <p className="text-slate-600 leading-relaxed">
-                Laboratuvar alt sınırı 200 olsa da, 200-350 pg/mL arasındaki 'gri zon' değerlerde dahi unutkanlık, ellerde-ayaklarda uyuşma ve beyin sisi görülebilir.
+                Laboratuvar referans sınırları ile klinik karar sınırları farklıdır. Referansın alt kesiminde (ör. 180–350 pg/mL aralığında) nörolojik bulgular varsa tek başına serum B12 yerine Homosistein, MMA veya Holotranskobalamin değerlendirilebilir; evrensel tek bir &quot;optimal&quot; sınır tanımlanmamıştır.
               </p>
             </div>
 

@@ -1,11 +1,16 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: #f3f7fc;
     color: #0f172a;
     letter-spacing: -0.008em;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
@@ -16,6 +21,14 @@
     font-family: 'JetBrains Mono', monospace;
     font-feature-settings: "tnum" 1, "zero" 1;
   }
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 .font-tech {
@@ -42,32 +55,111 @@
   background-size: 22px 22px;
 }
 
-/* Premium Obsidian-Sapphire Chemistry Hero Surface */
+/* Premium Obsidian-Sapphire-Emerald Chemistry Hero Surface */
 .chem-hero {
   background:
-    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.18), transparent 42%),
-    radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.12), transparent 40%),
-    linear-gradient(135deg, #060c1a 0%, #0b182e 52%, #0b2b3c 100%);
+    radial-gradient(circle at 86% 14%, rgba(34, 211, 238, 0.24), transparent 44%),
+    radial-gradient(circle at 14% 88%, rgba(16, 185, 129, 0.18), transparent 42%),
+    radial-gradient(circle at 52% 0%, rgba(56, 189, 248, 0.14), transparent 48%),
+    linear-gradient(135deg, #050a16 0%, #0a192f 48%, #0c3547 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 24px 54px -18px rgba(6, 18, 38, 0.55);
+}
+
+/* Luxury Executive Obsidian & Champagne Surface for Biochemistry Specialists */
+.luxury-hub-surface {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(212, 175, 106, 0.2), transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(14, 116, 144, 0.24), transparent 44%),
+    linear-gradient(140deg, #050811 0%, #0b1324 52%, #0d2235 100%);
+  border: 1px solid rgba(212, 175, 106, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 226, 179, 0.2),
+    0 28px 64px -20px rgba(4, 8, 18, 0.65);
+}
+
+.luxury-card {
+  background: linear-gradient(160deg, rgba(13, 23, 42, 0.94) 0%, rgba(8, 14, 27, 0.97) 100%);
+  border: 1px solid rgba(212, 175, 106, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 106, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 226, 179, 0.15),
+    0 16px 36px -14px rgba(212, 175, 106, 0.22);
+}
+
+.luxury-accent-text {
+  background: linear-gradient(120deg, #f3dcab 0%, #d4af6a 48%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cool-cta-gradient {
+  background: linear-gradient(135deg, #07162b 0%, #0e4a6b 50%, #0891b2 100%);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cool-cta-gradient:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(8, 145, 178, 0.45);
+}
+
+/* Extra-premium high-contrast spotlight card with subtle iridescent top edge */
+.premium-spotlight-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+  border: 1px solid rgba(14, 116, 144, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 28px -12px rgba(7, 22, 43, 0.12);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.premium-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 18px auto 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.55), rgba(16, 185, 129, 0.5), transparent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.premium-spotlight-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(6, 182, 212, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 18px 40px -14px rgba(14, 116, 144, 0.22);
 }
 
 /* Premium clinical glass card with top specular edge */
 .lab-card {
-  background: rgba(255, 255, 255, 0.96);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.95) 100%);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(15, 23, 42, 0.085);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
     0 2px 6px -1px rgba(15, 23, 42, 0.04),
-    0 12px 32px -12px rgba(11, 24, 46, 0.09);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    0 14px 34px -12px rgba(11, 24, 46, 0.1);
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .lab-card:hover {
-  border-color: rgba(14, 165, 233, 0.34);
+  border-color: rgba(14, 165, 233, 0.36);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 4px 12px -2px rgba(14, 165, 233, 0.08),
-    0 18px 40px -14px rgba(14, 116, 144, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 6px 16px -4px rgba(14, 165, 233, 0.12),
+    0 20px 42px -14px rgba(14, 116, 144, 0.2);
 }
 
 /* Lab scanline ambient effect */
@@ -132,4 +224,23 @@ textarea:focus-visible {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #0284c7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-scanline,
+  .animate-float,
+  .animate-float-reverse,
+  .animate-droplet,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
 }
