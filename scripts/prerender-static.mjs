@@ -76,7 +76,10 @@ function buildHeadAndBody(params) {
     `<script type="application/ld+json" id="dynamic-seo-jsonld">${escapeJsonLd(params.jsonLd)}</script>`
   );
 
-  html = html.replace('<div id="root"></div>', `<div id="root">${params.bodyHtml}</div>`);
+  html = html.replace(
+    '<div id="root"></div>',
+    `<div id="root"></div>\n    <div id="seo-static-content" aria-label="Sayfa İçeriği">${params.bodyHtml}</div>`
+  );
   return html;
 }
 

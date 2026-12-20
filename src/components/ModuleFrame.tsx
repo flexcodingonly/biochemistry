@@ -22,7 +22,7 @@ export const ModuleGovernancePanel: React.FC<ModuleGovernanceProps> = ({
   return (
     <section
       aria-label="Bilimsel Yönetişim, Varsayımlar ve Kaynaklar"
-      className="bg-slate-50/90 rounded-3xl p-6 sm:p-8 border border-slate-200/90 space-y-6"
+      className="cv-auto bg-slate-50/90 rounded-3xl p-6 sm:p-8 border border-slate-200/90 space-y-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-2">

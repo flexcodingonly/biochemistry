@@ -23,20 +23,43 @@ export const MolecularBackground: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number = 0;
+    let animationFrameId = 0;
+    let isVisible = true;
+    let isIntersecting = true;
+
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    const isMobileOrCoarse =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+
+    const dpr = isMobileOrCoarse ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    const syncCanvasSize = () => {
+      if (!canvas) return;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    syncCanvasSize();
 
     let mouseX = -1000;
     let mouseY = -1000;
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
 
     const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        syncCanvasSize();
+        if (prefersReducedMotion || isMobileOrCoarse) {
+          drawFrame(false);
+        }
+      }, 150);
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -49,9 +72,11 @@ export const MolecularBackground: React.FC = () => {
       mouseY = -1000;
     };
 
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('resize', handleResize, { passive: true });
+    if (!isMobileOrCoarse && !prefersReducedMotion) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+      window.addEventListener('mouseleave', handleMouseLeave);
+    }
 
     const formulas = [
       'C₆H₁₂O₆',
@@ -68,9 +93,11 @@ export const MolecularBackground: React.FC = () => {
       'Na⁺ / K⁺ / Cl⁻',
     ];
 
-    // Build balanced set of biochemistry objects
+    // Build balanced set of biochemistry objects (lighter count on mobile static background)
     const objects: LabObject[] = [];
-    const baseCount = Math.floor(Math.min(width, 1800) / 38);
+    const baseCount = isMobileOrCoarse
+      ? 14
+      : Math.min(36, Math.floor(Math.min(width, 1600) / 42));
 
     const types: LabObject['type'][] = [
       'benzene',
@@ -316,20 +343,23 @@ export const MolecularBackground: React.FC = () => {
     };
 
     let tick = 0;
+    let lastRenderTime = 0;
+    const FRAME_INTERVAL_MS = 38; // ~26 FPS desktop cap
 
-    const render = () => {
-      tick += 0.007;
+    const drawFrame = (advanceMotion: boolean) => {
+      if (advanceMotion) {
+        tick += 0.011;
+      }
       ctx.clearRect(0, 0, width, height);
 
-      // Draw subtle mouse attraction bonds
-      if (mouseX > 0 && mouseY > 0) {
+      if (advanceMotion && mouseX > 0 && mouseY > 0) {
         for (let i = 0; i < objects.length; i++) {
           const mdx = objects[i].x - mouseX;
           const mdy = objects[i].y - mouseY;
           const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
 
-          if (mDist < 160) {
-            const mAlpha = (1 - mDist / 160) * 0.3;
+          if (mDist < 150) {
+            const mAlpha = (1 - mDist / 150) * 0.28;
             ctx.beginPath();
             ctx.moveTo(objects[i].x, objects[i].y);
             ctx.lineTo(mouseX, mouseY);
@@ -340,7 +370,7 @@ export const MolecularBackground: React.FC = () => {
         }
       }
 
-      // Draw inter-particle chemical covalent bonds
+      // Inter-particle covalent links (desktop animated or single static snapshot)
       for (let i = 0; i < objects.length; i++) {
         for (let j = i + 1; j < objects.length; j++) {
           const dx = objects[i].x - objects[j].x;
@@ -348,7 +378,7 @@ export const MolecularBackground: React.FC = () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < 130) {
-            const alpha = (1 - dist / 130) * 0.18;
+            const alpha = (1 - dist / 130) * 0.16;
             ctx.beginPath();
             ctx.moveTo(objects[i].x, objects[i].y);
             ctx.lineTo(objects[j].x, objects[j].y);
@@ -359,29 +389,28 @@ export const MolecularBackground: React.FC = () => {
         }
       }
 
-      // Render each biochemistry object
       objects.forEach((obj) => {
-        obj.x += obj.vx;
-        obj.y += obj.vy;
-        obj.rotation += obj.rotSpeed;
+        if (advanceMotion) {
+          obj.x += obj.vx * 1.4;
+          obj.y += obj.vy * 1.4;
+          obj.rotation += obj.rotSpeed * 1.4;
 
-        // Interactive mouse soft repel
-        if (mouseX > 0 && mouseY > 0) {
-          const mdx = obj.x - mouseX;
-          const mdy = obj.y - mouseY;
-          const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mDist < 110 && mDist > 0) {
-            const force = ((110 - mDist) / 110) * 0.35;
-            obj.x += (mdx / mDist) * force;
-            obj.y += (mdy / mDist) * force;
+          if (mouseX > 0 && mouseY > 0) {
+            const mdx = obj.x - mouseX;
+            const mdy = obj.y - mouseY;
+            const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+            if (mDist < 110 && mDist > 0) {
+              const force = ((110 - mDist) / 110) * 0.35;
+              obj.x += (mdx / mDist) * force;
+              obj.y += (mdy / mDist) * force;
+            }
           }
-        }
 
-        // Screen wrap
-        if (obj.x < -30) obj.x = width + 30;
-        if (obj.x > width + 30) obj.x = -30;
-        if (obj.y < -30) obj.y = height + 30;
-        if (obj.y > height + 30) obj.y = -30;
+          if (obj.x < -30) obj.x = width + 30;
+          if (obj.x > width + 30) obj.x = -30;
+          if (obj.y < -30) obj.y = height + 30;
+          if (obj.y > height + 30) obj.y = -30;
+        }
 
         switch (obj.type) {
           case 'benzene':
@@ -420,31 +449,85 @@ export const MolecularBackground: React.FC = () => {
             break;
         }
       });
+    };
 
-      if (!prefersReducedMotion) {
-        animationFrameId = requestAnimationFrame(render);
+    // Draw one crisp initial frame; mobile & reduced-motion stop here cleanly
+    drawFrame(false);
+
+    if (prefersReducedMotion || isMobileOrCoarse) {
+      return () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        window.removeEventListener('resize', handleResize);
+      };
+    }
+
+    const scheduleNextFrame = () => {
+      if (isVisible && isIntersecting && !animationFrameId) {
+        animationFrameId = requestAnimationFrame(loop);
       }
     };
 
-    render();
+    const loop = (now: number) => {
+      animationFrameId = 0;
+      if (!isVisible || !isIntersecting) return;
+      if (now - lastRenderTime >= FRAME_INTERVAL_MS) {
+        lastRenderTime = now;
+        drawFrame(true);
+      }
+      scheduleNextFrame();
+    };
+
+    const handleVisibilityChange = () => {
+      isVisible = !document.hidden;
+      if (!isVisible && animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      } else if (isVisible) {
+        scheduleNextFrame();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          isIntersecting = entries[0]?.isIntersecting ?? true;
+          if (!isIntersecting && animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = 0;
+          } else if (isIntersecting) {
+            scheduleNextFrame();
+          }
+        },
+        { threshold: 0.01 }
+      );
+      observer.observe(canvas);
+    }
+
+    scheduleNextFrame();
 
     return () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (observer) observer.disconnect();
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-      {/* Ambient medical lab glow lights */}
-      <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-cyan-400/10 blur-[120px]" />
-      <div className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-blue-500/8 blur-[140px]" />
-      <div className="absolute -bottom-40 left-1/4 w-[600px] h-[600px] rounded-full bg-teal-400/8 blur-[140px]" />
+      {/* Ambient medical lab glow lights (desktop only to avoid mobile large-blur overdraw) */}
+      <div className="hidden md:block absolute -top-40 -left-40 w-[460px] h-[460px] rounded-full bg-cyan-400/10 blur-[110px]" />
+      <div className="hidden md:block absolute top-1/3 -right-40 w-[520px] h-[520px] rounded-full bg-blue-500/8 blur-[120px]" />
+      <div className="hidden md:block absolute -bottom-40 left-1/4 w-[520px] h-[520px] rounded-full bg-teal-400/8 blur-[120px]" />
 
-      {/* Interactive canvas with biochemistry objects & formulas */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-75" />
+      {/* Biochemistry lattice canvas (single static render on mobile, 26 FPS cap on desktop) */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-65 md:opacity-75" />
     </div>
   );
 };

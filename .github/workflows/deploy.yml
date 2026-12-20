@@ -36,19 +36,14 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+      - name: Build & Prerender Static Site
+        env:
+          SITE_URL: https://drkemalsonmez.com/
+        run: npm run build
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: Build
-        run: npm run build
-
-      - name: Generate SEO Sitemap & Robots for Live URL
-        env:
-          SITE_URL: https://drkemalsonmez.com/
-        run: node scripts/generate-seo-files.mjs --out=dist
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

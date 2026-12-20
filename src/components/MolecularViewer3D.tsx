@@ -59,11 +59,15 @@ export const MolecularViewer3D: React.FC = () => {
     camera.position.set(0, 0, 9);
     cameraRef.current = camera;
 
-    // Renderer
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const isLowPower =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+
+    // Renderer (disable expensive antialias/shadows on mobile/weak devices)
+    const renderer = new THREE.WebGLRenderer({ antialias: !isLowPower, alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 1.25 : 1.5));
+    renderer.shadowMap.enabled = false;
     rendererRef.current = renderer;
 
     container.replaceChildren(renderer.domElement);
@@ -169,26 +173,88 @@ export const MolecularViewer3D: React.FC = () => {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Animation Loop
-    const animate = () => {
-      if (
-        moleculeGroupRef.current &&
-        isAutoRotating &&
-        !isDraggingRef.current &&
-        !prefersReducedMotion
-      ) {
-        moleculeGroupRef.current.rotation.y += 0.006;
-        moleculeGroupRef.current.rotation.x += 0.002;
+    let isVisible = !document.hidden;
+    let isIntersecting = true;
+    let lastFrameTime = 0;
+    const FRAME_INTERVAL_MS = 33; // ~30 FPS cap
+
+    const scheduleFrame = () => {
+      if (isVisible && isIntersecting && animationFrameId.current === null) {
+        animationFrameId.current = requestAnimationFrame(animate);
       }
-      if (rendererRef.current && sceneRef.current && cameraRef.current) {
-        rendererRef.current.render(sceneRef.current, cameraRef.current);
-      }
-      animationFrameId.current = requestAnimationFrame(animate);
     };
-    animate();
+
+    const animate = (now: number) => {
+      animationFrameId.current = null;
+      if (!isVisible || !isIntersecting) return;
+
+      if (now - lastFrameTime >= FRAME_INTERVAL_MS) {
+        lastFrameTime = now;
+        if (
+          moleculeGroupRef.current &&
+          isAutoRotating &&
+          !isDraggingRef.current &&
+          !prefersReducedMotion
+        ) {
+          moleculeGroupRef.current.rotation.y += 0.008;
+          moleculeGroupRef.current.rotation.x += 0.003;
+        }
+        if (rendererRef.current && sceneRef.current && cameraRef.current) {
+          rendererRef.current.render(sceneRef.current, cameraRef.current);
+        }
+      }
+      scheduleFrame();
+    };
+
+    const handleVisibilityChange = () => {
+      isVisible = !document.hidden;
+      if (!isVisible && animationFrameId.current !== null) {
+        cancelAnimationFrame(animationFrameId.current);
+        animationFrameId.current = null;
+      } else if (isVisible) {
+        scheduleFrame();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    let intersectionObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          isIntersecting = entries[0]?.isIntersecting ?? true;
+          if (!isIntersecting && animationFrameId.current !== null) {
+            cancelAnimationFrame(animationFrameId.current);
+            animationFrameId.current = null;
+          } else if (isIntersecting) {
+            scheduleFrame();
+          }
+        },
+        { threshold: 0.01 }
+      );
+      intersectionObserver.observe(container);
+    }
+
+    scheduleFrame();
+
+    const disposeGroupObjects = (grp: THREE.Group | null) => {
+      if (!grp) return;
+      while (grp.children.length > 0) {
+        const obj = grp.children[0] as THREE.Mesh;
+        grp.remove(obj);
+        if (obj.geometry) obj.geometry.dispose();
+        if (Array.isArray(obj.material)) {
+          obj.material.forEach((m) => m.dispose());
+        } else if (obj.material) {
+          obj.material.dispose();
+        }
+      }
+    };
 
     return () => {
-      if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
+      if (animationFrameId.current !== null) {
+        cancelAnimationFrame(animationFrameId.current);
+        animationFrameId.current = null;
+      }
       dom.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
@@ -196,7 +262,10 @@ export const MolecularViewer3D: React.FC = () => {
       dom.removeEventListener('touchstart', handleTouchStart);
       dom.removeEventListener('touchmove', handleTouchMove);
       dom.removeEventListener('touchend', handleTouchEnd);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (intersectionObserver) intersectionObserver.disconnect();
       resizeObserver.disconnect();
+      disposeGroupObjects(moleculeGroupRef.current);
       renderer.dispose();
     };
   }, [isAutoRotating]);
@@ -206,12 +275,20 @@ export const MolecularViewer3D: React.FC = () => {
     const group = moleculeGroupRef.current;
     if (!group) return;
 
-    // Clear old children
+    const isLowPower =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+    const segments = isLowPower ? 18 : 24;
+
+    // Clear and dispose old children (both geometry & material)
     while (group.children.length > 0) {
-      const obj = group.children[0];
+      const obj = group.children[0] as THREE.Mesh;
       group.remove(obj);
-      if ((obj as THREE.Mesh).geometry) {
-        (obj as THREE.Mesh).geometry.dispose();
+      if (obj.geometry) obj.geometry.dispose();
+      if (Array.isArray(obj.material)) {
+        obj.material.forEach((m) => m.dispose());
+      } else if (obj.material) {
+        obj.material.dispose();
       }
     }
 
@@ -222,7 +299,7 @@ export const MolecularViewer3D: React.FC = () => {
       const elementInfo = ELEMENT_COLORS[atom.element] || ELEMENT_COLORS.C;
       const baseRadius = (ELEMENT_RADII[atom.element] || 0.35) * scaleFactor;
 
-      const geometry = new THREE.SphereGeometry(baseRadius, 32, 32);
+      const geometry = new THREE.SphereGeometry(baseRadius, segments, segments);
       const material = new THREE.MeshStandardMaterial({
         color: elementInfo.color,
         roughness: 0.25,
@@ -231,13 +308,11 @@ export const MolecularViewer3D: React.FC = () => {
 
       const sphere = new THREE.Mesh(geometry, material);
       sphere.position.set(atom.x, atom.y, atom.z);
-      sphere.castShadow = true;
-      sphere.receiveShadow = true;
       group.add(sphere);
 
       // Subtle glow ring for Iron or key atoms
       if (atom.element === 'Fe') {
-        const ringGeo = new THREE.RingGeometry(0.7, 0.85, 32);
+        const ringGeo = new THREE.RingGeometry(0.7, 0.85, segments);
         const ringMat = new THREE.MeshBasicMaterial({
           color: 0xf59e0b,
           side: THREE.DoubleSide,
@@ -269,7 +344,12 @@ export const MolecularViewer3D: React.FC = () => {
         const distance = posA.distanceTo(posB);
         const direction = new THREE.Vector3().subVectors(posB, posA).normalize();
 
-        const cylinderGeometry = new THREE.CylinderGeometry(bondRadius, bondRadius, distance, 16);
+        const cylinderGeometry = new THREE.CylinderGeometry(
+          bondRadius,
+          bondRadius,
+          distance,
+          isLowPower ? 10 : 14
+        );
         const cylinder = new THREE.Mesh(cylinderGeometry, bondMaterial);
 
         // Position at midpoint

@@ -36,6 +36,7 @@ interface Props {
 
 export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTest }) => {
   const [heroSearch, setHeroSearch] = useState('');
+  const [is3DActivated, setIs3DActivated] = useState(false);
 
   const quickMatches = useMemo(() => {
     const q = heroSearch.toLowerCase().trim();
@@ -397,15 +398,47 @@ export const TabWhatIsClinicalBiochem: React.FC<Props> = ({ onNavigate, onOpenTe
         </div>
 
             <div className="space-y-4">
-              <Suspense
-                fallback={
-                  <div className="h-[360px] rounded-2xl bg-slate-900/90 text-slate-300 flex items-center justify-center text-xs">
-                    3B Eğitimsel Molekül Modeli yükleniyor...
+              {is3DActivated ? (
+                <Suspense
+                  fallback={
+                    <div className="h-[340px] sm:h-[420px] rounded-2xl bg-slate-900/95 text-slate-200 flex items-center justify-center text-xs font-semibold">
+                      3B Eğitimsel Molekül Modeli hazırlanıyor...
+                    </div>
+                  }
+                >
+                  <MolecularViewer3D />
+                </Suspense>
+              ) : (
+                <div className="rounded-3xl chem-hero text-white p-6 sm:p-10 border border-cyan-500/25 flex flex-col md:flex-row items-center justify-between gap-6">
+                  <div className="space-y-3 max-w-xl">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-cyan-300">
+                      <Atom className="w-4 h-4 text-cyan-400" />
+                      <span>Etkileşimli WebGL Şematik İnceleme</span>
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                      D-Glukoz · Hem Grubu · Kolesterol · Kreatinin
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                      Sayfa açılışını yavaşlatmamak için 3B WebGL motoru yalnızca istediğinizde
+                      yüklenir. Atom ve bağ düzenini etkileşimli olarak incelemek için modeli açın.
+                    </p>
                   </div>
-                }
-              >
-                <MolecularViewer3D />
-              </Suspense>
+
+                  <div className="flex flex-col items-center gap-3 shrink-0">
+                    <div className="w-24 h-24 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                      <Atom className="w-12 h-12" />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIs3DActivated(true)}
+                      className="px-5 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-105 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg transition-all whitespace-nowrap"
+                    >
+                      <Sparkles className="w-4 h-4" />
+                      <span>3D Modeli Aç</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
       </section>
 
